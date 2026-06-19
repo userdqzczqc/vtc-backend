@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" data-id="k5ww6tsj">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-id="hqeguym8">
+<title data-id="f4jw3x7f">VTC IDF - Votre Chauffeur Privé 24h/24</title>
+<script src="https://cdn.tailwindcss.com" data-id="gtp4fxgi"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" data-id="3mp3g4yq">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" data-id="oh0jr6xj">
+<style data-id="d519tyz6">
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+.input-error {
+  border: 2px solid #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.whatsapp-btn {
+  display: block;
+  width: fit-content;
+
+  margin: 20px auto; /* 👈 centre le bouton */
+
+  background: #25D366;
+  color: white;
+  font-weight: 600;
+
+  padding: 8px 14px;  /* 👈 plus petit */
+  border-radius: 999px;
+
+  text-decoration: none;
+  font-size: 14px; /* 👈 plus petit */
+
+  box-shadow: 0 6px 15px rgba(37, 211, 102, 0.25);
+  transition: all 0.25s ease;
+}
+
+.whatsapp-btn:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(37, 211, 102, 0.35);
+}
+/* ============================= */
+/* GOOGLE PLACES DROPDOWN FIX   */
+/* ============================= */
+
+/* Ancien autocomplete (pac) */
+.pac-container {
+  background: white !important;
+  color: #1a1a2e !important;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border: none !important;
+}
+
+.pac-item {
+  color: #1a1a2e !important;
+  padding: 10px !important;
+  font-size: 14px !important;
+}
+
+.pac-item:hover {
+  background: #f3f4f6 !important;
+  cursor: pointer;
+}
+
+.pac-item-query {
+  color: #1a1a2e !important;
+}
+
+/* Nouveau système Google (PlaceAutocompleteElement) */
+gmp-place-autocomplete {
+  --gmp-place-autocomplete-background-color: white;
+  --gmp-place-autocomplete-text-color: #1a1a2e;
+}
+
+
+/* Dropdown moderne Google */
+.gm-style .gm-autocomplete {
+  background: white !important;
+  color: #1a1a2e !important;
+}
+
+
+gmp-place-autocomplete {
+  background: white !important;
+  color: black !important;
+}
+input,
+select,
+textarea {
+  color: #111 !important;
+}
+
+input::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Force le style des inputs Google Places */
+.pac-target-input,
+input[autocomplete="off"] {
+  background: white !important;
+  color: #1a1a2e !important;
+}
+
+/* Dropdown Google Places */
+.pac-container {
+  z-index: 9999 !important;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Google Places dropdown FIX TOTAL */
+.pac-container {
+  background-color: #ffffff !important;
+  color: #1a1a2e !important;
+  border-radius: 12px !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+  z-index: 999999 !important;
+}
+
+/* items */
+.pac-item {
+  background-color: #ffffff !important;
+  color: #1a1a2e !important;
+  padding: 10px !important;
+  font-family: 'Montserrat', sans-serif !important;
+  cursor: pointer !important;
+}
+
+/* hover */
+.pac-item:hover {
+  background-color: #f3f4f6 !important;
+}
+
+/* texte principal */
+.pac-item-query {
+  color: #1a1a2e !important;
+}
+
+/* suppression du dark mode google parfois injecté */
+.pac-container, .pac-container * {
+  background: #ffffff !important;
+  color: #1a1a2e !important;
+}
+body .pac-container {
+  background: white !important;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.hero-bg {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.gold-text {
+  color: #c9a227;
+}
+
+.gold-bg {
+  background-color: #c9a227;
+}
+
+.gold-border {
+  border-color: #c9a227;
+}
+
+.btn-primary {
+  background-color: #c9a227;
+  color: #1a1a2e;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #b8921f;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 2px solid #c9a227;
+  color: #c9a227;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background-color: #c9a227;
+  color: #1a1a2e;
+}
+
+.service-card {
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #c9a227;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.phone-pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.vehicle-card img {
+  transition: transform 0.5s ease;
+}
+
+.vehicle-card:hover img {
+  transform: scale(1.05);
+}
+
+.testimonial-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.step-number {
+  background: linear-gradient(135deg, #c9a227 0%, #b8921f 100%);
+}
+
+.faq-item {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.footer-link {
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #c9a227;
+}
+
+.social-icon {
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  background-color: #c9a227;
+  color: #1a1a2e;
+  transform: translateY(-3px);
+}
+
+/* Swiper custom styles */
+.swiper-button-next, .swiper-button-prev {
+  color: #c9a227;
+  background: rgba(255,255,255,0.9);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.swiper-button-next::after, .swiper-button-prev::after {
+  content: "" !important;
+}
+
+.swiper-button-next i, .swiper-button-prev i {
+  font-size: 18px;
+  color: #c9a227;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #c9a227 !important;
+}
+
+/* Accordion custom styles */
+.ac-header {
+  margin: 0;
+  padding: 0;
+}
+
+.ac-trigger {
+  width: 100%;
+  cursor: pointer;
+  background-color: transparent;
+  transition: color .25s ease;
+  position: relative;
+  text-decoration: none;
+  margin: 0;
+  border: 0;
+  outline: none;
+}
+
+.ac-panel {
+  overflow: hidden;
+  transition-property: height, visibility;
+  transition-timing-function: ease;
+}
+
+.ac.js-enabled .ac-panel {
+  visibility: hidden;
+}
+
+.ac.is-active .ac-panel {
+  visibility: visible;
+}
+
+.ac.is-active .fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+/* Tab styles */
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 8px;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 24px;
+}
+
+.tab-button {
+  padding: 12px 24px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-button:hover {
+  color: #1a1a2e;
+}
+
+.tab-button.active {
+  color: #c9a227;
+  border-bottom-color: #c9a227;
+}
+
+/* Submenu styles */
+.uibrainx-submenu {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  background: white;
+  min-width: 200px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  padding: 8px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 50;
+}
+
+.group:hover .uibrainx-submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.uibrainx-submenu li a {
+  display: block;
+  padding: 10px 20px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.uibrainx-submenu li a:hover {
+  background-color: #f9fafb;
+  color: #c9a227;
+}
+
+/* Mobile menu */
+[data-menu-mobile] {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+[data-menu-mobile].open {
+  max-height: 500px;
+}
+
+[data-menu-mobile] ul ul {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+[data-menu-mobile] ul ul.open {
+  max-height: 200px;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9a227;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8921f;
+}
+
+/* FORCE GOOGLE AUTOCOMPLETE WHITE THEME (GLOBAL OVERRIDE) */
+.pac-container,
+.pac-container * {
+  background-color: #ffffff !important;
+  color: #1a1a2e !important;
+  border: none !important;
+  z-index: 999999 !important;
+}
+
+.pac-item {
+  padding: 12px !important;
+  cursor: pointer !important;
+}
+
+.pac-item:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.pac-item-query {
+  color: #1a1a2e !important;
+}
+
+/* NEW GOOGLE (PlaceAutocompleteElement) */
+gmp-place-autocomplete {
+  --gmp-place-autocomplete-background-color: #ffffff !important;
+  --gmp-place-autocomplete-text-color: #1a1a2e !important;
+}
+
+</style>
+</head>
+<body class="overflow-x-hidden bg-gray-50">
+
+<!-- Top Bar -->
+<div class="bg-[#1a1a2e] text-white py-2" data-id="nxg69w0i">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center text-sm" data-id="735xqhqf">
+    <div class="flex items-center gap-6" data-id="48dpueoq">
+      <span class="flex items-center gap-2" data-id="h1xd26pu"><i class="fas fa-phone-alt gold-text" data-id="emh4yra6"></i> 06 34 18 06 08</span>
+     <span class="hidden sm:flex items-center gap-2">
+  <i class="fas fa-envelope gold-text"></i>
+  <a href="mailto:contact@my-resa.com">contact@my-resa.com</a>
+</span>
+    <div class="flex items-center gap-4" data-id="jw5334ik">
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="bg-white shadow-md sticky top-0 z-40" data-id="suaztqak">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-id="ibxfl0f1">
+    <div class="flex justify-between items-center h-20" data-id="ejlqsqis">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3" data-id="5hwmmxk2">
+        <div class="w-12 h-12 gold-bg rounded-lg flex items-center justify-center" data-id="7t99m5wr">
+          <i class="fas fa-taxi text-white text-xl" data-id="r3wsh9b2"></i>
+        </div>
+        <div data-id="8j5u5afj">
+          <h1 class="text-xl font-bold text-[#1a1a2e] leading-tight" data-id="7vt5emeh">VTC IDF</h1>
+          <p class="text-xs text-gray-500 font-medium" data-id="sim9ljx0">Votre chauffeur privé</p>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div data-menu-desktop-wrapper="" class="hidden lg:flex items-center gap-8" data-id="tmsqlesv">
+        <nav data-menu-desktop="" data-id="jodnkn7g">
+          <ul class="flex items-center gap-8" data-id="nradsdg4">
+            <li data-id="xidby28z"><a href="#accueil" class="nav-link text-gray-700 font-semibold text-sm hover:text-[#c9a227] transition-colors" data-id="qka20l26">Accueil</a></li>
+            <li class="relative group" data-id="i2xn1xhm">
+              <a href="#services" class="nav-link text-gray-700 font-semibold text-sm hover:text-[#c9a227] transition-colors flex items-center gap-1" data-id="0mdfy47b">
+                Nos Services <i class="fas fa-chevron-down text-xs" data-id="asjwijp7"></i>
+              </a>
+              <ul class="uibrainx-submenu mt-0" data-id="m07rrquo">
+                <li data-id="vi22bl6w"><a href="#transfert" data-id="34h1osnw">Transfert Aéroport</a></li>
+                <li data-id="6h4axcl4"><a href="#gare" data-id="jf370m4i">Transfert Gare</a></li>
+                <li data-id="joorqvzu"><a href="#business" data-id="v1d5ggzy">Transport Business</a></li>
+                <li data-id="wjnh6akd"><a href="#tourisme" data-id="8jk5kokx">Tourisme &amp; Visites</a></li>
+                <li data-id="tiysz5zc"><a href="#evenement" data-id="7hscbozm">Événements</a></li>
+              </ul>
+            </li>
+            <li data-id="z8m5sma8"><a href="#vehicules" class="nav-link text-gray-700 font-semibold text-sm hover:text-[#c9a227] transition-colors" data-id="q0bn5656">Nos Véhicules</a></li>
+            <li data-id="dbml3vcn"><a href="#tarifs" class="nav-link text-gray-700 font-semibold text-sm hover:text-[#c9a227] transition-colors" data-id="c7mofje0">Tarifs</a></li>
+            <li data-id="09qwm68c"><a href="#contact" class="nav-link text-gray-700 font-semibold text-sm hover:text-[#c9a227] transition-colors" data-id="avx9pgkh">Contact</a></li>
+          </ul>
+        </nav>
+        <a href="tel:0634180608" class="btn-primary px-6 py-3 rounded-full font-bold text-sm flex items-center gap-2 phone-pulse" data-id="78kszsf6">
+          <i class="fas fa-phone-alt" data-id="tgyjkl25"></i> Réserver
+        </a>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button data-menu-toggle="" class="lg:hidden text-[#1a1a2e] p-2" data-id="jcg2we7w">
+        <i class="fas fa-bars text-2xl" data-id="3n9cbf5p"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div data-menu-mobile="" class="lg:hidden bg-white border-t" data-id="sifx1tim">
+    <ul class="py-4 px-6 space-y-1" data-id="rtxss398">
+      <li data-id="qsscso2y"><a href="#accueil" class="block py-3 text-gray-700 font-semibold border-b border-gray-100" data-id="xucnlwcn">Accueil</a></li>
+      <li data-id="4nxictf8">
+        <button data-menu-submenu="" class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-100" data-id="wyjr240g">
+          Nos Services <i class="fas fa-chevron-down text-xs transition-transform" data-id="jfwjpxsg"></i>
+        </button>
+        <ul class="hidden pl-4 space-y-1" data-id="hxvkirsh">
+          <li data-id="4k8efj6p"><a href="#transfert" class="block py-2 text-gray-600 text-sm" data-id="va9gsi6d">Transfert Aéroport</a></li>
+          <li data-id="3zs7js4b"><a href="#gare" class="block py-2 text-gray-600 text-sm" data-id="3evndwym">Transfert Gare</a></li>
+          <li data-id="11dpud5r"><a href="#business" class="block py-2 text-gray-600 text-sm" data-id="i1n4xbre">Transport Business</a></li>
+          <li data-id="ghjz06h6"><a href="#tourisme" class="block py-2 text-gray-600 text-sm" data-id="rae6u4de">Tourisme &amp; Visites</a></li>
+          <li data-id="njg6r566"><a href="#evenement" class="block py-2 text-gray-600 text-sm" data-id="fujhe5rz">Événements</a></li>
+        </ul>
+      </li>
+      <li data-id="zdkq98g2"><a href="#vehicules" class="block py-3 text-gray-700 font-semibold border-b border-gray-100" data-id="i2o13wcr">Nos Véhicules</a></li>
+      <li data-id="b05kpndt"><a href="#tarifs" class="block py-3 text-gray-700 font-semibold border-b border-gray-100" data-id="95i2ydxh">Tarifs</a></li>
+      <li data-id="ppp52bmi"><a href="#contact" class="block py-3 text-gray-700 font-semibold border-b border-gray-100" data-id="wr5gf92a">Contact</a></li>
+      <li class="pt-4" data-id="1v0p88yq">
+        <a href="tel:0634180608" class="btn-primary w-full py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2" data-id="z0ajmmth">
+          <i class="fas fa-phone-alt" data-id="serygyyv"></i> Réserver maintenant
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section id="accueil" class="hero-bg relative min-h-[90vh] flex items-center overflow-hidden" data-id="m8golfdi">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 opacity-10" data-id="f7ky25is">
+    <div class="absolute top-20 left-10 w-72 h-72 bg-[#c9a227] rounded-full blur-3xl" data-id="celrqwyb"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-[#0f3460] rounded-full blur-3xl" data-id="xmuvil2p"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full" data-id="7y60t74z">
+    <div class="grid lg:grid-cols-2 gap-12 items-center" data-id="fsmdaueo">
+      <!-- Content -->
+      <div class="text-white" data-id="cz96te0z">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6" data-id="jyczkp27">
+          <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse" data-id="d2ub5i6q"></span>
+          <span class="text-sm font-medium" data-id="osq2zv9o">Disponible 24h/24 - 7j/7</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-id="tua4coa8">
+          Votre <span class="gold-text" data-id="goteugdq">Chauffeur Privé</span><br data-id="w9xshslc">
+          dans les Yvelines
+        </h1>
+        <p class="text-lg text-gray-300 mb-8 leading-relaxed max-w-lg" data-id="nbfcnmp6">
+          Service de taxi premium pour tous vos déplacements. Transferts aéroports, gares, événements et transport d'affaires avec professionnalisme et ponctualité.
+        </p>
+        <div class="flex flex-wrap gap-4" data-id="vcl1t3mg">
+          <a href="#reservation" class="btn-primary px-8 py-4 rounded-full font-bold text-base flex items-center gap-2" data-id="sd7cv2ba">
+            <i class="fas fa-calendar-check" data-id="dzzol81g"></i> Réserver maintenant
+          </a>
+          <a href="#services" class="btn-outline px-8 py-4 rounded-full font-bold text-base flex items-center gap-2" data-id="1cmb72zh">
+            <i class="fas fa-info-circle" data-id="85ql88a6"></i> Nos services
+          </a>
+        </div>
+        <div class="flex items-center gap-8 mt-12" data-id="vplcnwai">
+          <div class="flex items-center gap-3" data-id="7m07ph8c">
+            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center" data-id="fyelr69t">
+              <i class="fas fa-shield-alt gold-text text-lg" data-id="5xpagksc"></i>
+            </div>
+            <div data-id="qjtfiydx">
+              <p class="font-bold text-white" data-id="nspvqnaz">Sécurisé</p>
+              <p class="text-sm text-gray-400" data-id="r1hic871">Véhicules assurés</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3" data-id="oq0xxjmr">
+            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center" data-id="hqw9i8jh">
+              <i class="fas fa-clock gold-text text-lg" data-id="adou5h36"></i>
+            </div>
+            <div data-id="xgcwtczi">
+              <p class="font-bold text-white" data-id="cnnosb8i">Ponctuel</p>
+              <p class="text-sm text-gray-400" data-id="38cp4piy">À l'heure, toujours</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     <!-- Booking Form -->
+<div class="bg-white rounded-2xl p-6 sm:p-8 shadow-2xl" id="reservation">
+
+  <h3 class="text-2xl font-bold text-[#1a1a2e] mb-2">
+    Réserver votre course
+  </h3>
+
+  <p class="text-gray-500 mb-6 text-sm">
+    Remplissez le formulaire, nous vous confirmons sous 5 min
+  </p>
+
+  <!-- NOM -->
+  <div class="mb-4">
+    <label class="block text-sm font-semibold text-gray-700 mb-2">Nom *</label>
+    <input id="nom" type="text"
+      class="w-full p-3 border rounded-xl"
+      placeholder="Votre nom complet">
+  </div>
+
+  <!-- TELEPHONE -->
+  <div class="mb-4">
+    <label class="block text-sm font-semibold text-gray-700 mb-2">Téléphone *</label>
+    <input id="telephone" type="tel"
+      class="w-full p-3 border rounded-xl"
+      placeholder="06XXXXXXXX" maxlength="10">
+  </div>
+
+  <!-- EMAIL -->
+  <div class="mb-4">
+    <label class="block text-sm font-semibold text-gray-700 mb-2">Email *</label>
+    <input id="email" type="email"
+      class="w-full p-3 border rounded-xl"
+      placeholder="exemple@mail.com">
+  </div>
+
+<!-- HTML pour départ et arrivée -->
+<div class="mb-4">
+  <label class="block text-sm font-semibold text-gray-700 mb-2">Départ <span class="text-gray-500 font-normal">
+  (⚠️ Merci de bien entrer une adresse complète, sinon le calcul de distance peut être incorrect, si l'erreur persiste reentrez l'adresse ou actualisez la page et réessayez)
+  </span>*</label>
+  <input id="departure-input" type="text"
+    class="w-full p-3 border rounded-xl"
+    placeholder="Adresse de départ">
+</div>
+
+<div class="mb-4">
+  <label class="block text-sm font-semibold text-gray-700 mb-2">Arrivée <span class="text-gray-500 font-normal">
+  (⚠️ Merci de bien entrer une adresse complète, sinon le calcul de distance peut être incorrect, si l'erreur persiste reentrez l'adresse ou actualisez la page et réessayez)
+  </span>*</label>
+  <input id="arrival-input" type="text"
+    class="w-full p-3 border rounded-xl"
+    placeholder="Adresse d'arrivée">
+</div>
+
+  <!-- MODE DE PAIEMENT -->
+<div class="mb-4">
+  <label class="block text-sm font-semibold text-gray-700 mb-2">
+    Mode de paiement *
+  </label>
+
+  <select id="payment-method" class="w-full p-3 border rounded-xl">
+    <option value="card">Carte bancaire</option>
+    <option value="cash">Espèces</option>
+  </select>
+</div>
+
+<!-- DATE ET HEURE -->
+<div class="mb-4">
+  <label class="block text-sm font-semibold text-gray-700 mb-2">
+    Date et heure de prise en charge *
+  </label>
+
+  <input
+    id="pickup-date"
+    type="datetime-local"
+    class="w-full p-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400">
+</div>
+
+  <!-- DISTANCE -->
+  <div class="mb-4">
+    <label class="block text-sm font-semibold text-gray-700 mb-2">
+      Distance (km)
+    </label>
+    <input id="trip-distance"
+  class="w-full p-3 border rounded-xl bg-gray-100 text-black"
+  readonly>
+  </div>
+
+  <!-- PRIX -->
+  <div class="mb-4">
+    <p class="text-black font-bold">
+      Prix estimé : <span id="price-estimate-value">0€</span>
+    </p>
+  </div>
+
+  <!-- BUTTON -->
+  <button id="payBtn"
+    class="w-full bg-black text-white p-3 rounded-xl">
+    Réserver et payer
+  </button>
+  
+  <!-- WHATSAPP BUTTON -->
+<a id="whatsappBtn"
+   href="https://wa.me/33634180608"
+   target="_blank"
+   rel="noopener"
+   class="whatsapp-btn">
+  💬 WhatsApp en cas de problème
+</a>
+
+</div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-16 bg-white" data-id="as2v1wpg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-id="boj438ct">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8" data-id="gnof1s21">
+      <div class="text-center" data-id="einbmcvc">
+        <div class="w-16 h-16 gold-bg/10 rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="hctl03en">
+          <i class="fas fa-users gold-text text-2xl" data-id="ufo0x65x"></i>
+        </div>
+        <p class="text-3xl font-bold text-[#1a1a2e]" data-id="i9hkhv0v">10000+</p>
+        <p class="text-gray-500 text-sm mt-1" data-id="f98bbdln">Clients satisfaits</p>
+      </div>
+      <div class="text-center" data-id="3d0s10kk">
+        <div class="w-16 h-16 gold-bg/10 rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="b3oyonpm">
+          <i class="fas fa-road gold-text text-2xl" data-id="bhjmwbn5"></i>
+        </div>
+        <p class="text-3xl font-bold text-[#1a1a2e]" data-id="xe33b8q8">500,000+</p>
+        <p class="text-gray-500 text-sm mt-1" data-id="2vkrbz7z">Kilomètres parcourus</p>
+      </div>
+      <div class="text-center" data-id="k47x3s9a">
+        <div class="w-16 h-16 gold-bg/10 rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="h1fig28m">
+          <i class="fas fa-car gold-text text-2xl" data-id="ehec207a"></i>
+        </div>
+        <p class="text-3xl font-bold text-[#1a1a2e]" data-id="40lnkjmu">1+</p>
+        <p class="text-gray-500 text-sm mt-1" data-id="q0azz5gf">Véhicules premium</p>
+      </div>
+      <div class="text-center" data-id="pfr4lg86">
+        <div class="w-16 h-16 gold-bg/10 rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="75wy91nb">
+          <i class="fas fa-star gold-text text-2xl" data-id="v9s1nhdw"></i>
+        </div>
+        <p class="text-3xl font-bold text-[#1a1a2e]" data-id="9jhj7zcz">4.9/5</p>
+        <p class="text-gray-500 text-sm mt-1" data-id="zm4w0d2n">Note moyenne</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-20 bg-gray-50" data-id="uhuv1rly">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-id="benhr4mr">
+    <div class="text-center mb-16" data-id="pdrxjgcc">
+      <span class="gold-text font-semibold text-sm uppercase tracking-wider" data-id="toq9u2ic">Nos Services</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mt-2 mb-4" data-id="5x0h104h">Des solutions adaptées à vos besoins</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto" data-id="dkcud4va">Que vous voyagiez pour affaires ou pour loisirs, nous avons le service qu'il vous faut.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" data-id="p95bx806">
+      <!-- Service 1 -->
+      <div class="service-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl" data-id="k58qkw0m">
+        <div class="w-16 h-16 gold-bg rounded-2xl flex items-center justify-center mb-6" data-id="j9dbuy7i">
+          <i class="fas fa-plane-departure text-white text-2xl" data-id="mq4umcb4"></i>
+        </div>
+        <h3 class="text-xl font-bold text-[#1a1a2e] mb-3" data-id="3i4elfk6">Transfert Aéroport</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4" data-id="b56976k1">CDG, Orly, Beauvais... Nous vous récupérons à l'aéroport avec un panneau à votre nom et veillons sur vos vols en temps réel.</p>
+        <a href="#" class="gold-text font-semibold text-sm flex items-center gap-2 hover:gap-3 transition-all" data-id="zaaecp06">
+          En savoir plus <i class="fas fa-arrow-right" data-id="0alnfu87"></i>
+        </a>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl" data-id="6nj7i1x3">
+        <div class="w-16 h-16 gold-bg rounded-2xl flex items-center justify-center mb-6" data-id="v3481745">
+          <i class="fas fa-train text-white text-2xl" data-id="3sddx4tx"></i>
+        </div>
+        <h3 class="text-xl font-bold text-[#1a1a2e] mb-3" data-id="5ll2u6lm">Transfert Gare</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4" data-id="4r3r4p7p">Gare Montparnasse, Lyon, du Nord... Soyez à l'heure pour votre train ou récupérez-vous confortablement à votre arrivée.</p>
+        <a href="#" class="gold-text font-semibold text-sm flex items-center gap-2 hover:gap-3 transition-all" data-id="vsm1ov12">
+          En savoir plus <i class="fas fa-arrow-right" data-id="6cn070kn"></i>
+        </a>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl" data-id="2ncaqj0x">
+        <div class="w-16 h-16 gold-bg rounded-2xl flex items-center justify-center mb-6" data-id="31e9jgsf">
+          <i class="fas fa-briefcase text-white text-2xl" data-id="hu2mtxqp"></i>
+        </div>
+        <h3 class="text-xl font-bold text-[#1a1a2e] mb-3" data-id="07taayt5">Transport Business</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4" data-id="vrs10ms9">Déplacements professionnels avec discrétion et ponctualité. WiFi à bord et facturation simplifiée pour entreprises.</p>
+        <a href="#" class="gold-text font-semibold text-sm flex items-center gap-2 hover:gap-3 transition-all" data-id="dc4tz3du">
+          En savoir plus <i class="fas fa-arrow-right" data-id="8a3x9bm4"></i>
+        </a>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl" data-id="ulnm9q3h">
+        <div class="w-16 h-16 gold-bg rounded-2xl flex items-center justify-center mb-6" data-id="8upv1wge">
+          <i class="fas fa-camera text-white text-2xl" data-id="8jj5ask5"></i>
+        </div>
+        <h3 class="text-xl font-bold text-[#1a1a2e] mb-3" data-id="rd08rgvf">Tourisme &amp; Visites</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4" data-id="vzh3kebm">Découvrez Versailles, Disneyland ou Paris avec un chauffeur local passionné et connaisseur.</p>
+        <a href="#" class="gold-text font-semibold text-sm flex items-center gap-2 hover:gap-3 transition-all" data-id="s1w9ko7g">
+          En savoir plus <i class="fas fa-arrow-right" data-id="eluqwpv2"></i>
+        </a>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="service-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl" data-id="xcyf4rg5">
+        <div class="w-16 h-16 gold-bg rounded-2xl flex items-center justify-center mb-6" data-id="khw20ljv">
+          <i class="fas fa-glass-cheers text-white text-2xl" data-id="zs3vd5h9"></i>
+        </div>
+        <h3 class="text-xl font-bold text-[#1a1a2e] mb-3" data-id="kcths5va">Événements</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4" data-id="7ynegziw">Mariages, soirées, séminaires... Arrivez en style et rentrez en sécurité. Service sur mesure pour vos moments importants.</p>
+        <a href="#" class="gold-text font-semibold text-sm flex items-center gap-2 hover:gap-3 transition-all" data-id="sk12z7xd">
+          En savoir plus <i class="fas fa-arrow-right" data-id="q3u1ua1x"></i>
+        </a>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="service-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl" data-id="vv83fz68">
+        <div class="w-16 h-16 gold-bg rounded-2xl flex items-center justify-center mb-6" data-id="shh7a7wq">
+          <i class="fas fa-wheelchair text-white text-2xl" data-id="ef7jlrpi"></i>
+        </div>
+        <h3 class="text-xl font-bold text-[#1a1a2e] mb-3" data-id="uce6voyg">PMR &amp; Accessibilité</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4" data-id="vif9hec0">Véhicules adaptés pour personnes à mobilité réduite. Formation spécifique de nos chauffeurs pour un accompagnement optimal.</p>
+        <a href="#" class="gold-text font-semibold text-sm flex items-center gap-2 hover:gap-3 transition-all" data-id="1ji0rvv9">
+          En savoir plus <i class="fas fa-arrow-right" data-id="9f0smssl"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-20 bg-[#1a1a2e] text-white relative overflow-hidden" data-id="kcawaykq">
+  <div class="absolute top-0 right-0 w-1/2 h-full opacity-5" data-id="bhebs15c">
+    <i class="fas fa-taxi text-[400px] absolute -right-20 top-1/2 -translate-y-1/2" data-id="pw8vsax3"></i>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" data-id="8977la48">
+    <div class="grid lg:grid-cols-2 gap-16 items-center" data-id="yzbs38jr">
+      <div data-id="ix0risfk">
+        <span class="gold-text font-semibold text-sm uppercase tracking-wider" data-id="25zxat1h">Pourquoi nous choisir</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-6" data-id="qw5stxjx">L'excellence du transport depuis 2010</h2>
+        <p class="text-gray-300 leading-relaxed mb-8" data-id="3pdiowdy">
+          Forts de plus de 14 ans d'expérience, nous avons fait de la satisfaction client notre priorité absolue. Nos chauffeurs sont sélectionnés, formés et équipés pour vous offrir le meilleur service possible.
+        </p>
+
+        <div class="space-y-6" data-id="382sm41s">
+          <div class="flex items-start gap-4" data-id="ybtq1a9m">
+            <div class="w-12 h-12 gold-bg rounded-xl flex items-center justify-center flex-shrink-0" data-id="fch6omrh">
+              <i class="fas fa-user-tie text-[#1a1a2e]" data-id="jyw2fvsy"></i>
+            </div>
+            <div data-id="hmakosv5">
+              <h4 class="font-bold text-lg" data-id="79xxu8ks">Chauffeurs professionnels</h4>
+              <p class="text-gray-400 text-sm" data-id="xvw9peh4">Tenue exigée, discrétion assurée et connaissance parfaite du réseau routier.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4" data-id="p5xubs0b">
+            <div class="w-12 h-12 gold-bg rounded-xl flex items-center justify-center flex-shrink-0" data-id="h46lqmcx">
+              <i class="fas fa-car-side text-[#1a1a2e]" data-id="cbh9khsj"></i>
+            </div>
+            <div data-id="q9s5sjxu">
+              <h4 class="font-bold text-lg" data-id="xm5fpp5w">Véhicules premium</h4>
+              <p class="text-gray-400 text-sm" data-id="t4z61g9l">Flotte récente, entretenue et nettoyée avant chaque course. Confort garanti.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4" data-id="rb4zuwkw">
+            <div class="w-12 h-12 gold-bg rounded-xl flex items-center justify-center flex-shrink-0" data-id="azonfp7q">
+              <i class="fas fa-euro-sign text-[#1a1a2e]" data-id="icfbko2g"></i>
+            </div>
+            <div data-id="nwwfolmr">
+              <h4 class="font-bold text-lg" data-id="b4j2598r">Tarifs transparents</h4>
+              <p class="text-gray-400 text-sm" data-id="d89tizps">Prix fixe connu à l'avance, pas de surprise. Paiement sécurisé en ligne ou en espèces.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4" data-id="u8stvw3a">
+            <div class="w-12 h-12 gold-bg rounded-xl flex items-center justify-center flex-shrink-0" data-id="fabd6wal">
+              <i class="fas fa-headset text-[#1a1a2e]" data-id="ze93ntf8"></i>
+            </div>
+            <div data-id="ovmdl4d0">
+              <h4 class="font-bold text-lg" data-id="uboovcmh">Service client 24/7</h4>
+              <p class="text-gray-400 text-sm" data-id="w4llqk41">Une équipe à votre écoute à toute heure pour modifier ou suivre votre réservation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative" data-id="ilz1nuto">
+        <div class="grid grid-cols-2 gap-4" data-id="loyl5bzc">
+          <div class="space-y-4 mt-8" data-id="1vbm80im">
+            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10" data-id="m6okv5yr">
+              <i class="fas fa-quote-left gold-text text-2xl mb-4" data-id="91qw47dl"></i>
+              <p class="text-gray-300 text-sm italic" data-id="yqyfsih7">"Service impeccable pour mon transfert CDG. Chauffeur ponctuel, véhicule impeccable. Je recommande vivement !"</p>
+              <div class="flex items-center gap-3 mt-4" data-id="wqlh295k">
+                <div class="w-10 h-10 gold-bg rounded-full flex items-center justify-center text-[#1a1a2e] font-bold text-sm" data-id="b66u5lgo">ML</div>
+                <div data-id="uoy719ee">
+                  <p class="font-semibold text-sm" data-id="wnormty7">Marie L.</p>
+                  <div class="flex gap-1" data-id="mbjghqvb">
+                    <i class="fas fa-star gold-text text-xs" data-id="cmhrds24"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="a1yxsx6g"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="hpjtsxw7"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="miopiuve"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="0lemns4i"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10" data-id="l60o3qh9">
+              <i class="fas fa-quote-left gold-text text-2xl mb-4" data-id="iqcait35"></i>
+              <p class="text-gray-300 text-sm italic" data-id="15mbnpt6">"Utilisé pour un séminaire d'entreprise. Organisation parfaite, 15 collaborateurs transportés sans aucun souci."</p>
+              <div class="flex items-center gap-3 mt-4" data-id="jp09krth">
+                <div class="w-10 h-10 gold-bg rounded-full flex items-center justify-center text-[#1a1a2e] font-bold text-sm" data-id="tqlcl1g8">PD</div>
+                <div data-id="urmdqvlk">
+                  <p class="font-semibold text-sm" data-id="17f5vcnj">Pierre D.</p>
+                  <div class="flex gap-1" data-id="22qlmbxx">
+                    <i class="fas fa-star gold-text text-xs" data-id="1n4ynk43"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="ftr142lk"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="0wtfgusj"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="rwfs5jow"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="uh1s09p3"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-4" data-id="vxnlspfs">
+            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10" data-id="bvyajr1p">
+              <i class="fas fa-quote-left gold-text text-2xl mb-4" data-id="mfm95e27"></i>
+              <p class="text-gray-300 text-sm italic" data-id="3zcb3fck">"Pour mon mariage, tout était parfait. La décoration du véhicule, la ponctualité, la gentillesse du chauffeur. Merci !"</p>
+              <div class="flex items-center gap-3 mt-4" data-id="9ezc9014">
+                <div class="w-10 h-10 gold-bg rounded-full flex items-center justify-center text-[#1a1a2e] font-bold text-sm" data-id="dfyn0sv1">SB</div>
+                <div data-id="m969efw1">
+                  <p class="font-semibold text-sm" data-id="l3qpeklt">Sophie B.</p>
+                  <div class="flex gap-1" data-id="181ddenu">
+                    <i class="fas fa-star gold-text text-xs" data-id="6nh8lbag"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="6kzlf4sc"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="6i5mpkrq"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="pvcrj3t5"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="h5oinr6o"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10" data-id="9eddx3st">
+              <i class="fas fa-quote-left gold-text text-2xl mb-4" data-id="mutxvknl"></i>
+              <p class="text-gray-300 text-sm italic" data-id="shujcf9n">"Course régulière Versailles-Paris pour le travail. Jamais en retard, tarifs compétitifs. Client fidèle depuis 3 ans."</p>
+              <div class="flex items-center gap-3 mt-4" data-id="0rw8glph">
+                <div class="w-10 h-10 gold-bg rounded-full flex items-center justify-center text-[#1a1a2e] font-bold text-sm" data-id="ixsbuesy">JM</div>
+                <div data-id="571a4jso">
+                  <p class="font-semibold text-sm" data-id="txjhkcp1">Jean M.</p>
+                  <div class="flex gap-1" data-id="2y0yk70z">
+                    <i class="fas fa-star gold-text text-xs" data-id="glityink"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="8oix3o2t"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="k5ueqp4z"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="strj1154"></i>
+                    <i class="fas fa-star gold-text text-xs" data-id="sih5c4o0"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vehicles Section -->
+<section id="vehicules" class="py-20 bg-white" data-id="il6anj00">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-id="mipsu12i">
+    <div class="text-center mb-16" data-id="pu240b3c">
+      <span class="gold-text font-semibold text-sm uppercase tracking-wider" data-id="8v92horf">Notre Flotte</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mt-2 mb-4" data-id="jhbt5i2m">Des véhicules pour chaque besoin</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto" data-id="c9xnd5x7">Tesla Model Y électrique premium : confort, élégance et durabilité pour vos trajets.</p>
+    </div>
+
+    <div class="swiper" data-swiper-options="{&quot;navigation&quot;:{&quot;nextEl&quot;:&quot;.swiper-button-next&quot;,&quot;prevEl&quot;:&quot;.swiper-button-prev&quot;},&quot;loop&quot;:true,&quot;autoplay&quot;:{&quot;delay&quot;:4000},&quot;slidesPerView&quot;:1,&quot;spaceBetween&quot;:24}" data-id="i3prpd3a">
+      <div class="swiper-wrapper" data-id="hffi2fma">
+        <!-- Tesla Model Y -->
+        <div class="swiper-slide" data-id="8g5x1a2f">
+          <div class="vehicle-card bg-gray-50 rounded-2xl overflow-hidden shadow-lg" data-id="4z9i612e">
+            <div class="aspect-[16/10] overflow-hidden bg-gray-200" data-id="optl7rzn">
+              <img src="https://cdn.automobile-propre.com/cdn-cgi/image/width=3840,format=auto,fit=scale-down/https://cdn.automobile-propre.com/uploads/2026/01/Tesla-Model-Y-Standard-2-1640x1066.jpg" alt="Tesla Model Y" class="w-full h-full object-cover" data-id="fcrzl4gd">
+            </div>
+            <div class="p-6" data-id="th81mvtv">
+              <div class="flex items-center justify-between mb-3" data-id="1pqcruh7">
+                <h3 class="text-xl font-bold text-[#1a1a2e]" data-id="hq9couqi">Tesla Model Y</h3>
+                <span class="gold-bg text-[#1a1a2e] text-xs font-bold px-3 py-1 rounded-full" data-id="qpde0yyg">Luxe</span>
+              </div>
+              <div class="flex items-center gap-4 text-sm text-gray-500 mb-4" data-id="5b393oca">
+                <span class="flex items-center gap-1" data-id="u4xyjxaz"><i class="fas fa-user" data-id="wk63lxqp"></i> 3</span>
+                <span class="flex items-center gap-1" data-id="qc2wjlux"><i class="fas fa-suitcase" data-id="kqh4b1ma"></i> 2</span>
+                <span class="flex items-center gap-1" data-id="1gwqkdg2"><i class="fas fa-wifi" data-id="c8f1xmrb"></i> WiFi</span>
+              </div>
+              <p class="text-gray-500 text-sm mb-4" data-id="savs1orj">Le summum du luxe électrique pour vos voyages en Île-de-France et au-delà.</p>
+              <div class="flex items-center justify-between" data-id="6dz33lrd">
+                <p class="text-2xl font-bold gold-text" data-id="ixbikxyy">À partir de 85€</p>
+                <a href="#reservation" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold" data-id="v1mccmuz">Réserver</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-button-prev" data-id="am8sy3t9"><i class="fas fa-chevron-left" data-id="2iks1t9r"></i></div>
+      <div class="swiper-button-next" data-id="2je41oqn"><i class="fas fa-chevron-right" data-id="n9g2ul3z"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-20 bg-gray-50" data-id="3t9ms6c8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-id="oo7sy0p7">
+    <div class="text-center mb-16" data-id="xmput90s">
+      <span class="gold-text font-semibold text-sm uppercase tracking-wider" data-id="fnzsn5vd">Comment ça marche</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mt-2 mb-4" data-id="vg3qwj4i">Réserver en 3 étapes simples</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto" data-id="ycseawia">Un processus simplifié pour votre confort, de la réservation à l'arrivée.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 relative" data-id="bqpqzlvu">
+      <!-- Connecting Line -->
+      <div class="hidden md:block absolute top-24 left-1/4 right-1/4 h-0.5 bg-gray-200" data-id="blmrnna4"></div>
+
+      <!-- Step 1 -->
+      <div class="text-center relative" data-id="0km7jg90">
+        <div class="step-number w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 relative z-10 shadow-lg" data-id="vraz57mc">
+          <span class="text-white text-2xl font-bold" data-id="oxrzrtx5">1</span>
+        </div>
+        <div class="bg-white rounded-2xl p-8 shadow-lg" data-id="83gwj4p1">
+          <div class="w-16 h-16 gold-bg/10 rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="afieg42d">
+            <i class="fas fa-mobile-alt gold-text text-2xl" data-id="oq7iatb6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-[#1a1a2e] mb-3" data-id="xizwthzk">Réservez</h3>
+          <p class="text-gray-500 text-sm" data-id="9ukzwrxy">Par téléphone, ou via notre formulaire en ligne. Disponible 24h/24.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="text-center relative" data-id="yvqtmcws">
+        <div class="step-number w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 relative z-10 shadow-lg" data-id="3wbcfjzd">
+          <span class="text-white text-2xl font-bold" data-id="ax1l259x">2</span>
+        </div>
+        <div class="bg-white rounded-2xl p-8 shadow-lg" data-id="comi2ken">
+          <div class="w-16 h-16 gold-bg/10 rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="11vyleze">
+            <i class="fas fa-check-circle gold-text text-2xl" data-id="uoycncdf"></i>
+          </div>
+          <h3 class="text-xl font-bold text-[#1a1a2e] mb-3" data-id="crr5cb0j">Confirmez</h3>
+          <p class="text-gray-500 text-sm" data-id="5f5tlps5">Recevez votre confirmation instantanée avec les détails de votre chauffeur et du véhicule.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="text-center relative" data-id="qtdgv7pe">
+        <div class="step-number w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 relative z-10 shadow-lg" data-id="jdpyw5ii">
+          <span class="text-white text-2xl font-bold" data-id="yow3ahrr">3</span>
+        </div>
+        <div class="bg-white rounded-2xl p-8 shadow-lg" data-id="9zs75dts">
+          <div class="w-16 h-16 gold-bg/10 rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="9qxg5k5f">
+            <i class="fas fa-car gold-text text-2xl" data-id="xe8ucd5l"></i>
+          </div>
+          <h3 class="text-xl font-bold text-[#1a1a2e] mb-3" data-id="ui0bvnkz">Voyagez</h3>
+          <p class="text-gray-500 text-sm" data-id="kw18e8s9">Votre chauffeur arrive à l'heure. Détendez-vous, nous nous occupons de tout.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section id="tarifs" class="py-20 bg-white" data-id="9dd0542p">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-id="44thhpg0">
+    <div class="text-center mb-16" data-id="rpfhoyai">
+      <span class="gold-text font-semibold text-sm uppercase tracking-wider" data-id="txtzpixc">Nos Tarifs</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mt-2 mb-4" data-id="4nvc0onr">Transparence et compétitivité</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto" data-id="fe36g1xm">Des tarifs fixes connus à l'avance, sans surprise. Demandez votre devis personnalisé.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto" data-id="g7vfwvzu">
+      <!-- Basic -->
+      <div class="bg-gray-50 rounded-2xl p-8 border-2 border-transparent hover:border-[#c9a227] transition-all" data-id="ggncdhr4">
+        <div class="text-center mb-6" data-id="8aof8fhk">
+          <div class="w-16 h-16 gold-bg/10 rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="8sigy0ef">
+            <i class="fas fa-car gold-text text-2xl" data-id="8l4839ai"></i>
+          </div>
+          <h3 class="text-xl font-bold text-[#1a1a2e]" data-id="xyfp24qt">Berline Standard</h3>
+          <p class="text-gray-500 text-sm mt-1" data-id="g615bkji">Pour les trajets courts</p>
+        </div>
+        <div class="text-center mb-6" data-id="kh68revp">
+          <span class="text-4xl font-bold gold-text" data-id="pxi9t02m">45€</span>
+          <span class="text-gray-500" data-id="rvjdhjw4">/ trajet moyen</span>
+        </div>
+        <ul class="space-y-3 mb-8" data-id="d17ka9dx">
+          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="9m7v1up7">
+            <i class="fas fa-check gold-text" data-id="33aiotbi"></i> Jusqu'à 3 passagers
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="a6plnhhw">
+            <i class="fas fa-check gold-text" data-id="ga5y1tfc"></i> 3 bagages
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="ar0qeuc1">
+            <i class="fas fa-check gold-text" data-id="4ifqv3vk"></i> Climatisation
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="o9orufsb">
+            <i class="fas fa-check gold-text" data-id="u0qf7jwm"></i> WiFi gratuit
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-400" data-id="nqh6z6y4">
+            <i class="fas fa-times" data-id="f3k65lgh"></i> Boissons offertes
+          </li>
+        </ul>
+        <a href="#reservation" class="block w-full text-center py-3 border-2 border-[#c9a227] text-[#c9a227] rounded-xl font-semibold hover:bg-[#c9a227] hover:text-[#1a1a2e] transition-all" data-id="pued2xns">
+          Choisir
+        </a>
+      </div>
+
+      <!-- Premium -->
+      <div class="bg-[#1a1a2e] rounded-2xl p-8 relative transform md:-translate-y-4 shadow-2xl" data-id="e8wsojj6">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 gold-bg text-[#1a1a2e] text-xs font-bold px-4 py-1 rounded-full" data-id="kr1smuq2">
+          POPULAIRE
+        </div>
+        <div class="text-center mb-6" data-id="54p7jnyd">
+          <div class="w-16 h-16 gold-bg rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="fxtdx2rx">
+            <i class="fas fa-gem text-[#1a1a2e] text-2xl" data-id="dvttgfsh"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white" data-id="zy478c9w">Berline Premium</h3>
+          <p class="text-gray-400 text-sm mt-1" data-id="3mbee2zj">Le confort absolu</p>
+        </div>
+        <div class="text-center mb-6" data-id="psdkp5nt">
+          <span class="text-4xl font-bold gold-text" data-id="4gaygk9s">65€</span>
+          <span class="text-gray-400" data-id="epuifyt6">/ trajet moyen</span>
+        </div>
+        <ul class="space-y-3 mb-8" data-id="bul4dqd4">
+          <li class="flex items-center gap-3 text-sm text-gray-300" data-id="521uxmy8">
+            <i class="fas fa-check gold-text" data-id="4fydai2i"></i> Jusqu'à 3 passagers
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-300" data-id="wpmebvu4">
+            <i class="fas fa-check gold-text" data-id="nmy34l6w"></i> 4 bagages
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-300" data-id="zrg58ys4">
+            <i class="fas fa-check gold-text" data-id="06b9p2b4"></i> Climatisation
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-300" data-id="v88jt20v">
+            <i class="fas fa-check gold-text" data-id="wytm372x"></i> WiFi gratuit
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-300" data-id="r7c9x6w0">
+            <i class="fas fa-check gold-text" data-id="o3n7k7gr"></i> Boissons &amp; snacks
+          </li>
+        </ul>
+        <a href="#reservation" class="block w-full text-center py-3 gold-bg text-[#1a1a2e] rounded-xl font-bold hover:bg-[#b8921f] transition-all" data-id="82i5wjix">
+          Choisir
+        </a>
+      </div>
+
+      <!-- Group -->
+      <div class="bg-gray-50 rounded-2xl p-8 border-2 border-transparent hover:border-[#c9a227] transition-all" data-id="xvcitz35">
+        <div class="text-center mb-6" data-id="p03azf2o">
+          <div class="w-16 h-16 gold-bg/10 rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="6hpwirpm">
+            <i class="fas fa-users gold-text text-2xl" data-id="l3x5lt8b"></i>
+          </div>
+          <h3 class="text-xl font-bold text-[#1a1a2e]" data-id="tksjbjse">Van / Groupe</h3>
+          <p class="text-gray-500 text-sm mt-1" data-id="3md6161c">Pour les déplacements collectifs</p>
+        </div>
+        <div class="text-center mb-6" data-id="eh05paec">
+          <span class="text-4xl font-bold gold-text" data-id="8c32hvlh">120€</span>
+          <span class="text-gray-500" data-id="es2j6luo">/ trajet moyen</span>
+        </div>
+        <ul class="space-y-3 mb-8" data-id="2im03o09">
+          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="uadzl7ip">
+            <i class="fas fa-check gold-text" data-id="pozccy8t"></i> Jusqu'à 16 passagers
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="4mu1pubh">
+            <i class="fas fa-check gold-text" data-id="5iy4qvd1"></i> 15 bagages
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="g50v6vr0">
+            <i class="fas fa-check gold-text" data-id="7eh3e142"></i> Climatisation
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="l6fnu3rw">
+            <i class="fas fa-check gold-text" data-id="ljpapnr4"></i> WiFi gratuit
+          </li>
+          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="tn5th1lf">
+            <i class="fas fa-check gold-text" data-id="8subfftu"></i> Boissons &amp; snacks
+          </li>
+        </ul>
+        <a href="#reservation" class="block w-full text-center py-3 border-2 border-[#c9a227] text-[#c9a227] rounded-xl font-semibold hover:bg-[#c9a227] hover:text-[#1a1a2e] transition-all" data-id="2ptylq1s">
+          Choisir
+        </a>
+      </div>
+    </div>
+
+    <div class="text-center mt-12" data-id="1fzsmrmh">
+      <p class="text-gray-500 text-sm" data-id="wqh8ekk3">Besoin d'un devis personnalisé ? <a href="#contact" class="gold-text font-semibold hover:underline" data-id="70bckxmu">Contactez-nous</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Destinations Section -->
+<section class="py-20 bg-gray-50" data-id="hhseickn">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-id="z2bci4ag">
+    <div class="text-center mb-16" data-id="w64ljlzn">
+      <span class="gold-text font-semibold text-sm uppercase tracking-wider" data-id="yth30sqo">Destinations</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mt-2 mb-4" data-id="kshnznrn">Nos destinations populaires</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto" data-id="138z1s5p">Transferts réguliers vers les principaux aéroports, gares et sites touristiques.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" data-id="upteny4o">
+      <div class="group relative rounded-2xl overflow-hidden aspect-[4/5]" data-id="0422wk1m">
+        <img src="https://www.datocms-assets.com/17742/1575298969-img-points-forts-roissy-blog.jpg?auto=format&w=1200" alt="Aéroport Paris" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-id="5z9w9eb4">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" data-id="ocw2a58f"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6" data-id="51g6k3l9">
+          <h3 class="text-white font-bold text-lg" data-id="m8jyemaa">Aéroport CDG</h3>
+        </div>
+      </div>
+      <div class="group relative rounded-2xl overflow-hidden aspect-[4/5]" data-id="8reypamf">
+        <img src="https://host340744.xce.pl/wp-content/uploads/2025/05/Aeroport-de-Paris-Orly-2.jpeg" alt="Aéroport Orly" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-id="3mad01gp">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" data-id="n0wy5hdy"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6" data-id="7m9vtog6">
+          <h3 class="text-white font-bold text-lg" data-id="8az1r5y6">Aéroport Orly</h3>
+        </div>
+      </div>
+      <div class="group relative rounded-2xl overflow-hidden aspect-[4/5]" data-id="lczailzg">
+        <img src="https://media.admagazine.fr/photos/676e710bba242c327ce3d11d/3:2/w_6000,h_4000,c_limit/GettyImages-1814430880.jpg" alt="Château Versailles" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-id="xq4duxia">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" data-id="sjp95rzz"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6" data-id="h9gphgum">
+          <h3 class="text-white font-bold text-lg" data-id="q5oypj67">Château de Versailles</h3>
+        </div>
+      </div>
+      <div class="group relative rounded-2xl overflow-hidden aspect-[4/5]" data-id="9t418tgx">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&amp;h=500&amp;fit=crop" alt="Tour Eiffel Paris" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-id="y0dsd4vx">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" data-id="9swpg10g"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6" data-id="g3heeh03">
+          <h3 class="text-white font-bold text-lg" data-id="1caeu1dn">Paris Centre</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 bg-white" data-id="1qjx1dcj">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8" data-id="jn67700r">
+    <div class="text-center mb-16" data-id="74lw16pp">
+      <span class="gold-text font-semibold text-sm uppercase tracking-wider" data-id="tu5i7dv6">FAQ</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mt-2 mb-4" data-id="gd7h1wkd">Questions fréquentes</h2>
+      <p class="text-gray-500" data-id="1lk6ynk8">Trouvez rapidement les réponses à vos questions.</p>
+    </div>
+
+    <div class="accordion-container" data-accordion-options="{&quot;duration&quot;:400,&quot;showMultiple&quot;:false,&quot;collapse&quot;:true}" data-id="8a01g8vh">
+      <div class="ac py-4 px-6" data-id="pazzxpks">
+        <h2 class="ac-header" data-id="vxk281nr">
+          <button class="ac-trigger flex items-center justify-between w-full text-left py-4 text-[#1a1a2e] font-semibold" data-id="wr0rr3os">
+            <span data-id="4tl2yu2p">Comment réserver un taxi ?</span>
+            <i class="fas fa-chevron-down gold-text transition-transform duration-300" data-id="y6zn0n9i"></i>
+          </button>
+        </h2>
+        <div class="ac-panel" data-id="cm62z88m">
+          <div class="ac-text text-gray-500 text-sm leading-relaxed pb-4" data-id="xnq49ngh">
+            Vous pouvez réserver par téléphone au 06 34 18 06 08, via notre formulaire en ligne sur cette page, ou par email à <a href="mailto:contact@my-resa.com">contact@my-resa.com</a>. Pour les urgences, nous vous recommandons d'appeler directement. Nous confirmons votre réservation sous 5 minutes en moyenne.
+          </div>
+        </div>
+      </div>
+      <div class="ac py-4 px-6" data-id="1n3a4fhb">
+        <h2 class="ac-header" data-id="ea8cro98">
+          <button class="ac-trigger flex items-center justify-between w-full text-left py-4 text-[#1a1a2e] font-semibold" data-id="opeufhz3">
+            <span data-id="txqdz69i">Quels sont les moyens de paiement acceptés ?</span>
+            <i class="fas fa-chevron-down gold-text transition-transform duration-300" data-id="boajzhtm"></i>
+          </button>
+        </h2>
+        <div class="ac-panel" data-id="hanijpor">
+          <div class="ac-text text-gray-500 text-sm leading-relaxed pb-4" data-id="j035hixi">
+            Nous acceptons les paiements en espèces, par carte bancaire (Visa, Mastercard, American Express), ainsi que les virements bancaires pour les comptes entreprises. Le paiement peut se faire à bord du véhicule ou en ligne lors de la réservation.
+          </div>
+        </div>
+      </div>
+      <div class="ac py-4 px-6" data-id="5sbdgu5y">
+        <h2 class="ac-header" data-id="j7z4wswg">
+          <button class="ac-trigger flex items-center justify-between w-full text-left py-4 text-[#1a1a2e] font-semibold" data-id="7l3yq8kf">
+            <span data-id="wzhgukwo">Les tarifs sont-ils fixes ou au compteur ?</span>
+            <i class="fas fa-chevron-down gold-text transition-transform duration-300" data-id="szi2j30b"></i>
+          </button>
+        </h2>
+        <div class="ac-panel" data-id="l05ofp9v">
+          <div class="ac-text text-gray-500 text-sm leading-relaxed pb-4" data-id="q4jmsrbp">
+            Nous proposons des tarifs fixes pour la majorité de nos prestations (aéroports, gares, destinations classiques). Pour les courses personnalisées, un devis vous est établi à l'avance. Aucune surprise possible : le prix convenu est le prix payé.
+          </div>
+        </div>
+      </div>
+      <div class="ac py-4 px-6" data-id="5i96lr51">
+        <h2 class="ac-header" data-id="tpkc2nwt">
+          <button class="ac-trigger flex items-center justify-between w-full text-left py-4 text-[#1a1a2e] font-semibold" data-id="hi52783w">
+            <span data-id="2nkunqaj">Que se passe-t-il en cas de retard de mon vol ?</span>
+            <i class="fas fa-chevron-down gold-text transition-transform duration-300" data-id="55jr2vdo"></i>
+          </button>
+        </h2>
+        <div class="ac-panel" data-id="hnecu872">
+          <div class="ac-text text-gray-500 text-sm leading-relaxed pb-4" data-id="pk09l36v">
+            Nous surveillons les horaires de vols en temps réel. En cas de retard, votre chauffeur ajuste son arrivée sans frais supplémentaires jusqu'à 2 heures de retard. Au-delà, nous vous recontactons pour réorganiser le transfert.
+          </div>
+        </div>
+      </div>
+      <div class="ac py-4 px-6" data-id="gd0giuvz">
+        <h2 class="ac-header" data-id="v20fni1r">
+          <button class="ac-trigger flex items-center justify-between w-full text-left py-4 text-[#1a1a2e] font-semibold" data-id="7o8e3naa">
+            <span data-id="pwknfm65">Proposez-vous des sièges bébé ?</span>
+            <i class="fas fa-chevron-down gold-text transition-transform duration-300" data-id="nbihrwdh"></i>
+          </button>
+        </h2>
+        <div class="ac-panel" data-id="hwy5m7iy">
+          <div class="ac-text text-gray-500 text-sm leading-relaxed pb-4" data-id="t0l4pvj1">
+            Oui, nous mettons à disposition des sièges auto pour bébé et réhausseurs pour enfants sur demande lors de la réservation. Précisez l'âge et le poids de l'enfant pour que nous préparions le siège adapté. Ce service est gratuit.
+          </div>
+        </div>
+      </div>
+      <div class="ac py-4 px-6" data-id="w4ua1yiv">
+        <h2 class="ac-header" data-id="1atva2zv">
+          <button class="ac-trigger flex items-center justify-between w-full text-left py-4 text-[#1a1a2e] font-semibold" data-id="wfq0i2va">
+            <span data-id="zx9nmbch">Quelle est votre zone de couverture ?</span>
+            <i class="fas fa-chevron-down gold-text transition-transform duration-300" data-id="ph1rt8ew"></i>
+          </button>
+        </h2>
+        <div class="ac-panel" data-id="uxp4u64l">
+          <div class="ac-text text-gray-500 text-sm leading-relaxed pb-4" data-id="lcung2oh">
+            Nous sommes basés dans les Yvelines (78) et couvrons l'ensemble de l'Île-de-France, demandez votre devis personnalisé.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 bg-[#1a1a2e] text-white" data-id="geo81pka">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-id="c722q3ol">
+    <div class="grid lg:grid-cols-2 gap-16" data-id="sttl00f5">
+      <div data-id="hwivp5b7">
+        <span class="gold-text font-semibold text-sm uppercase tracking-wider" data-id="hreslrl9">Contact</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-6" data-id="utaj1yt8">Besoin d'aide ? Contactez-nous</h2>
+        <p class="text-gray-300 leading-relaxed mb-8" data-id="164uivvk">
+          Notre équipe est disponible 24 heures sur 24, 7 jours sur 7 pour répondre à vos questions et prendre vos réservations.
+        </p>
+
+        <div class="space-y-6" data-id="wyi0dvy6">
+          <div class="flex items-center gap-4" data-id="bf8uo42e">
+            <div class="w-14 h-14 gold-bg rounded-xl flex items-center justify-center" data-id="w3y9rftd">
+              <i class="fas fa-phone-alt text-[#1a1a2e] text-lg" data-id="b9t3k6l2"></i>
+            </div>
+            <div data-id="cpf60f8m">
+              <p class="text-gray-400 text-sm" data-id="xhlqfywv">Téléphone</p>
+              <p class="font-bold text-lg" data-id="2f67cnf3">06 34 18 06 08</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4" data-id="cz10zvha">
+            <div class="w-14 h-14 gold-bg rounded-xl flex items-center justify-center" data-id="1ysz5bq3">
+              <i class="fas fa-envelope text-[#1a1a2e] text-lg" data-id="yq2yesyk"></i>
+            </div>
+            <div data-id="wtb3d6a7">
+              <p class="text-gray-400 text-sm" data-id="c1722mgt">Email</p>
+              <p class="font-bold text-lg" data-id="4j9anmro"><a href="mailto:contact@my-resa.com">contact@my-resa.com</a></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4" data-id="i5zkv00u">
+            <div class="w-14 h-14 gold-bg rounded-xl flex items-center justify-center" data-id="xbkep9ld">
+              <i class="fas fa-map-marker-alt text-[#1a1a2e] text-lg" data-id="0l5hlo3s"></i>
+            </div>
+            <div data-id="c5ng2qvc">
+              <p class="text-gray-400 text-sm" data-id="akosa6tc">Adresse</p>
+              <p class="font-bold text-lg" data-id="b4pgzn0v"></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4" data-id="am1qwvjh">
+            <div class="w-14 h-14 gold-bg rounded-xl flex items-center justify-center" data-id="wxw38jac">
+              <i class="fas fa-clock text-[#1a1a2e] text-lg" data-id="c860ljh5"></i>
+            </div>
+            <div data-id="pqk3zi4d">
+              <p class="text-gray-400 text-sm" data-id="molfw3fg">Horaires</p>
+              <p class="font-bold text-lg" data-id="4yyd0vj4">24h/24 - 7j/7</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-4 mt-8" data-id="rwiql870">
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-8 text-[#1a1a2e]">
+  <h3 class="text-2xl font-bold mb-6">Envoyez-nous un message</h3>
+
+  <form action="https://formsubmit.co/info.taxiyvelines@gmail.com" method="POST" class="space-y-4">
+
+    <!-- paramètres FormSubmit -->
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_subject" value="Nouveau message depuis le site VTC">
+    <input type="hidden" name="_template" value="table">
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Nom</label>
+        <input type="text" name="nom" class="w-full px-4 py-3 border rounded-xl" placeholder="Votre nom">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Prénom</label>
+        <input type="text" name="prenom" class="w-full px-4 py-3 border rounded-xl" placeholder="Votre prénom">
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+      <input type="email" name="email" class="w-full px-4 py-3 border rounded-xl" placeholder="votre@email.com">
+    </div>
+
+    <div>
+      <label class="block text-sm font-semibold text-gray-700 mb-2">Téléphone</label>
+      <input type="tel" name="telephone" class="w-full px-4 py-3 border rounded-xl" placeholder="06...">
+    </div>
+
+    <div>
+      <label class="block text-sm font-semibold text-gray-700 mb-2">Sujet</label>
+      <select name="sujet" class="w-full px-4 py-3 border rounded-xl">
+        <option>Demande de réservation</option>
+        <option>Demande de devis</option>
+        <option>Question générale</option>
+        <option>Réclamation</option>
+        <option>Partenariat</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+      <textarea name="message" rows="4" class="w-full px-4 py-3 border rounded-xl"></textarea>
+    </div>
+
+    <button type="submit"
+      class="w-full py-4 rounded-xl bg-[#1a1a2e] text-white font-bold">
+      Envoyer
+    </button>
+
+  </form>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-16 gold-bg" data-id="6dvq3fwj">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-id="m6czdakz">
+    <h2 class="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mb-4" data-id="q5u64bd5">Prêt à voyager sereinement ?</h2>
+    <p class="text-[#1a1a2e]/80 mb-8 text-lg" data-id="d5766na8">Réservez votre chauffeur privé en quelques clics et profitez d'un service premium à prix juste.</p>
+    <div class="flex flex-wrap justify-center gap-4" data-id="hnte413u">
+      <a href="tel:0634180608" class="bg-[#1a1a2e] text-white px-8 py-4 rounded-full font-bold text-base flex items-center gap-2 hover:bg-[#2a2a4e] transition-all" data-id="s9ffsalh">
+        <i class="fas fa-phone-alt" data-id="ah81sqqg"></i> Appeler maintenant
+      </a>
+      <a href="#reservation" class="bg-white text-[#1a1a2e] px-8 py-4 rounded-full font-bold text-base flex items-center gap-2 hover:bg-gray-100 transition-all" data-id="ipr11o8t">
+        <i class="fas fa-calendar-check" data-id="ftxjfn4s"></i> Réserver en ligne
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[#0f0f1e] text-white pt-16 pb-8" data-id="ch90m8bf">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-id="c31it89n">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12" data-id="vlbsulyx">
+      <!-- Company Info -->
+      <div data-id="dr6565oj">
+        <div class="flex items-center gap-3 mb-6" data-id="bofuqj9p">
+          <div class="w-10 h-10 gold-bg rounded-lg flex items-center justify-center" data-id="nszjzi6g">
+            <i class="fas fa-taxi text-[#1a1a2e]" data-id="z8sr1fg9"></i>
+          </div>
+          <div data-id="0eia9q1c">
+            <h3 class="font-bold text-lg" data-id="ragtjnhz">VTC IDF</h3>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6" data-id="5y9ms8gk">
+          Votre chauffeur privé de confiance dans toute l'Ile de France depuis 2010. Professionnalisme, ponctualité et confort pour tous vos déplacements.
+        </p>
+        <div class="flex gap-3" data-id="9fnq81bi">
+          <a href="#" class="social-icon w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#c9a227] hover:text-[#1a1a2e]" data-id="0mr1jhna">
+            <i class="fab fa-facebook-f text-sm" data-id="sx4zyxyj"></i>
+          </a>
+          <a href="#" class="social-icon w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#c9a227] hover:text-[#1a1a2e]" data-id="084fmoxu">
+            <i class="fab fa-instagram text-sm" data-id="j4ihvfz2"></i>
+          </a>
+          <a href="#" class="social-icon w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#c9a227] hover:text-[#1a1a2e]" data-id="xpvtuk5y">
+            <i class="fab fa-twitter text-sm" data-id="ivkxqnd5"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div data-id="hhemfrfw">
+        <h4 class="font-bold text-lg mb-6" data-id="c7ek83h8">Nos Services</h4>
+        <ul class="space-y-3" data-id="b0k6jj9p">
+          <li data-id="168fcit3"><a href="#" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="ddttbkt0">Transfert Aéroport</a></li>
+          <li data-id="3uwaaedu"><a href="#" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="ao2gm65d">Transfert Gare</a></li>
+          <li data-id="y6a92iua"><a href="#" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="0snruatc">Transport Business</a></li>
+          <li data-id="ae8e6cy5"><a href="#" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="0trtdkpe">Tourisme &amp; Visites</a></li>
+          <li data-id="139tv602"><a href="#" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="k457m2rn">Événements</a></li>
+          <li data-id="3h508cwp"><a href="#" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="yjsqrsl9">Transport PMR</a></li>
+        </ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div data-id="gxzl5k10">
+        <h4 class="font-bold text-lg mb-6" data-id="3zvv8gey">Liens Rapides</h4>
+        <ul class="space-y-3" data-id="dzs4zx7e">
+          <li data-id="zu3xw29l"><a href="#accueil" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="oc3n25c4">Accueil</a></li>
+          <li data-id="4t61evjn"><a href="#services" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="omaec6yc">Nos Services</a></li>
+          <li data-id="37zy2vqp"><a href="#vehicules" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="cvepr616">Nos Véhicules</a></li>
+          <li data-id="uxrhbzqc"><a href="#tarifs" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="y44oomr4">Tarifs</a></li>
+          <li data-id="n3q82i6a"><a href="#contact" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="2j85svyq">Contact</a></li>
+          <li data-id="iuib8e3z"><a href="#" class="footer-link text-gray-400 text-sm hover:text-[#c9a227]" data-id="k4tsisuw">Mentions légales</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div data-id="c6dqvbgp">
+        <h4 class="font-bold text-lg mb-6" data-id="n5zfk0pt">Contact</h4>
+        <ul class="space-y-4" data-id="p23ggwfc">
+          <li class="flex items-start gap-3" data-id="m52d03l3">
+            <i class="fas fa-map-marker-alt gold-text mt-1" data-id="7hu3g3oo"></i>
+            <span class="text-gray-400 text-sm" data-id="mg8whbyl">12 Rue de Versailles, 78000 Versailles, France</span>
+          </li>
+          <li class="flex items-center gap-3" data-id="axvi4a7t">
+            <i class="fas fa-phone-alt gold-text" data-id="9u5jsn5t"></i>
+            <span class="text-gray-400 text-sm" data-id="06uo0tos">06 34 18 06 08</span>
+          </li>
+          <li class="flex items-center gap-3" data-id="ryai86i5">
+            <i class="fas fa-envelope gold-text" data-id="vdjewctd"></i>
+            <span class="text-gray-400 text-sm" data-id="ksmxetoc"><a href="mailto:contact@my-resa.com">contact@my-resa.com</a></span>
+          </li>
+          <li class="flex items-center gap-3" data-id="sblao4q7">
+            <i class="fas fa-clock gold-text" data-id="v5br6ine"></i>
+            <span class="text-gray-400 text-sm" data-id="z5jduxqk">24h/24 - 7j/7</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4" data-id="aqhfm7jg">
+      <p class="text-gray-500 text-sm" data-id="cdj2tv0b">© 2026 Taxi IDF. Tous droits réservés.</p>
+      <div class="flex gap-6" data-id="gzbvoli8">
+        <a href="#" class="text-gray-500 text-sm hover:text-[#c9a227]" data-id="59k0vtwf">Politique de confidentialité</a>
+        <a href="#" class="text-gray-500 text-sm hover:text-[#c9a227]" data-id="43ugk7ed">CGV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Fixed CTA Button Mobile -->
+<a href="tel:0634180608" class="fixed bottom-6 right-6 lg:hidden z-50 w-14 h-14 gold-bg rounded-full flex items-center justify-center shadow-lg phone-pulse" data-id="624qgpjf">
+  <i class="fas fa-phone-alt text-[#1a1a2e] text-lg" data-id="x7l15uv5"></i>
+</a>
+
+<!-- Scripts -->
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/accordion-js@3.4.1/dist/accordion.min.js" data-id="7qgsvkob"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBRk6iARilExdzEs17V6zO4kvXJ2qr7TZ8&libraries=places&language=fr&region=FR&callback=initGoogleAutocomplete" async defer></script>
+<script data-id="ltozqsgv">
+// Swiper initialization
+document.querySelectorAll('.swiper').forEach(el => {
+  const options = JSON.parse(el.dataset.swiperOptions || '{}');
+  new Swiper(el, options);
+});
+
+// Accordion initialization
+document.querySelectorAll('.accordion-container').forEach(el => {
+  const options = JSON.parse(el.dataset.accordionOptions || '{}');
+  new Accordion(el, options);
+});
+
+// Tabs initialization
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-uibrainx-tab]');
+  if (!btn) return;
+
+  const tabs = btn.closest('[data-uibrainx-tabs]');
+  if (!tabs) return;
+
+  const targetId = btn.dataset.uibrainxTab;
+
+  const buttons = tabs.querySelectorAll('[data-uibrainx-tab]');
+  const contents = tabs.querySelectorAll('[data-uibrainx-tab-content]');
+
+  buttons.forEach((b) => {
+    b.classList.remove('active');
+  });
+  contents.forEach(c => c.classList.remove('active'));
+
+  btn.classList.add('active');
+  tabs.querySelector('#' + targetId)?.classList.add('active');
+});
+
+// Price calculator
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  departureInput = document.querySelector('#departure-input');
+  arrivalInput = document.querySelector('#arrival-input');
+
+  priceEstimateBox = document.querySelector('#price-estimate');
+  priceEstimateValue = document.querySelector('#price-estimate-value');
+  distanceInfo = document.querySelector('#distance-info');
+  tripDistanceInput = document.querySelector('#trip-distance');
+
+  if (!departureInput || !arrivalInput) {
+  console.error("Inputs introuvables");
+}
+
+  // écoute automatique
+  departureInput.addEventListener("change", updateEstimate);
+  arrivalInput.addEventListener("change", updateEstimate);
+});
+
+async function updateEstimate() {
+  const dep = departureInput?.value?.trim();
+  const arr = arrivalInput?.value?.trim();
+
+  if (!dep || !arr) return;
+
+  try {
+    const service = new google.maps.DistanceMatrixService();
+
+    service.getDistanceMatrix({
+      origins: [dep],
+      destinations: [arr],
+      travelMode: "DRIVING",
+    }, (res, status) => {
+
+      if (status !== "OK") return;
+
+      const el = res.rows[0].elements[0];
+      if (!el || !el.distance) return;
+
+      const km = el.distance.value / 1000;
+      const price = calculatePrice(km, "airport");
+
+      if (tripDistanceInput) tripDistanceInput.value = km.toFixed(1);
+      if (priceEstimateValue) priceEstimateValue.textContent = price + "€";
+    });
+
+  } catch (err) {
+    console.log(err);
+  }
+}
+
+function calculatePrice(distanceKm, tripType) {
+  if (!distanceKm || distanceKm < 0.1) return 8;
+
+  const baseFare = 10;
+  const perKm = 1.9;
+  const serviceFee = 5;
+
+  let typeMultiplier = 1;
+  if (tripType === 'business') typeMultiplier = 1.1;
+  if (tripType === 'tourisme') typeMultiplier = 1.05;
+
+  const price = (baseFare + distanceKm * perKm + serviceFee) * typeMultiplier;
+
+  return Math.round(price);
+}
+
+function updateEstimateDisplay(distanceKm, tripType) {
+  if (!priceEstimateBox || !priceEstimateValue || !distanceInfo) return;
+
+  clearEstimateError();
+
+  if (!distanceKm || distanceKm < 0.1) {
+    priceEstimateBox.classList.add('hidden');
+    return;
+  }
+
+  const total = calculatePrice(distanceKm, tripType);
+  priceEstimateValue.textContent = `${total} €`;
+  distanceInfo.textContent = `Distance calculée : ${distanceKm.toFixed(1)} km`;
+  priceEstimateBox.classList.remove('hidden');
+}
+
+function estimateFromManualDistance() {
+  const distance = parseFloat(tripDistanceInput?.value || '0');
+  const tripType = document.querySelector('#trip-type')?.value || 'airport';
+  if (distance && distance >= 0.1) {
+    updateEstimateDisplay(distance, tripType);
+  }
+}
+
+function geocodeAddress(address) {
+  return new Promise((resolve, reject) => {
+    if (!window.google?.maps?.Geocoder) {
+      reject('Geocoder indisponible');
+      return;
+    }
+    const geocoder = new google.maps.Geocoder();
+    geocoder.geocode({ address }, (results, status) => {
+      if (status === 'OK' && results[0]) {
+        resolve(results[0]);
+      } else {
+        reject(status);
+      }
+    });
+  });
+}
+
+async function resolveAddressInputs() {
+  if (!window.google?.maps) return;
+
+  const promises = [];
+  if (!departurePlace?.geometry && departureInput?.value.trim()) {
+    promises.push(geocodeAddress(departureInput.value.trim()).then(place => {
+      departurePlace = place;
+    }).catch(() => {
+      departurePlace = null;
+    }));
+  }
+  if (!arrivalPlace?.geometry && arrivalInput?.value.trim()) {
+    promises.push(geocodeAddress(arrivalInput.value.trim()).then(place => {
+      arrivalPlace = place;
+    }).catch(() => {
+      arrivalPlace = null;
+    }));
+  }
+
+  if (promises.length > 0) {
+    await Promise.all(promises);
+  }
+  if (!departurePlace?.geometry || !arrivalPlace?.geometry) {
+    showEstimateError('Adresse invalide. Choisissez une suggestion Google valide pour le départ et l’arrivée.');
+    return;
+  }
+  calculateDistanceAndEstimate();
+}
+
+function calculateDistanceAndEstimate() {
+
+  if (!departurePlace?.geometry || !arrivalPlace?.geometry) return;
+
+  if (!window.google?.maps?.DistanceMatrixService) {
+    showEstimateError("Google Maps indisponible");
+    return;
+  }
+
+  const service = new google.maps.DistanceMatrixService();
+
+  service.getDistanceMatrix(
+    {
+      origins: [departurePlace.geometry.location],
+      destinations: [arrivalPlace.geometry.location],
+      travelMode: google.maps.TravelMode.DRIVING,
+      unitSystem: google.maps.UnitSystem.METRIC,
+    },
+    (response, status) => {
+
+      if (status !== "OK") {
+        showEstimateError("Erreur Google Maps");
+        return;
+      }
+
+      const element = response.rows[0].elements[0];
+
+      if (!element || element.status !== "OK") {
+        showEstimateError("Trajet impossible");
+        return;
+      }
+
+      const km = element.distance.value / 1000;
+
+      const tripType = document.querySelector('#trip-type')?.value || 'airport';
+
+      updateEstimateDisplay(km, tripType);
+
+      if (tripDistanceInput) {
+        tripDistanceInput.value = Math.round(km);
+      }
+    }
+  );
+}
+
+function initGoogleAutocomplete() {
+
+departureInput = document.getElementById("departure-input");
+arrivalInput = document.getElementById("arrival-input");
+
+  if (!departureInput || !arrivalInput) {
+    setTimeout(initGoogleAutocomplete, 300);
+    return;
+  }
+
+  const options = {
+    componentRestrictions: { country: "fr" },
+    fields: ["geometry", "formatted_address"]
+  };
+
+  const departureAutocomplete = new google.maps.places.Autocomplete(departureInput, options);
+  const arrivalAutocomplete = new google.maps.places.Autocomplete(arrivalInput, options);
+
+  departureAutocomplete.addListener("place_changed", () => {
+    departurePlace = departureAutocomplete.getPlace();
+    calculateDistanceAndEstimate();
+  });
+
+  arrivalAutocomplete.addListener("place_changed", () => {
+    arrivalPlace = arrivalAutocomplete.getPlace();
+    calculateDistanceAndEstimate();
+  });
+
+  console.log("Autocomplete stable OK");
+}
+
+window.initGoogleAutocomplete = initGoogleAutocomplete;
+
+// Mobile menu toggle
+document.querySelectorAll('[data-menu-toggle]').forEach(button => {
+  button.addEventListener('click', () => {
+    const menu = document.querySelector('[data-menu-mobile]');
+    menu.classList.toggle('hidden');
+  });
+});
+
+// Mobile submenu toggle
+document.querySelectorAll('[data-menu-submenu]').forEach(button => {
+  button.addEventListener('click', () => {
+    const submenu = button.nextElementSibling;
+    submenu.classList.toggle('hidden');
+    const icon = button.querySelector('i');
+    icon.classList.toggle('rotate-180');
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+
+    const href = this.getAttribute('href');
+
+    // ❌ ignore les liens invalides ou externes
+    if (!href || href === "#" || href.startsWith("http")) return;
+
+    e.preventDefault();
+
+    const target = document.querySelector(href);
+
+    if (target) {
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  });
+});
+// Header scroll effect
+const header = document.querySelector('header');
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const currentScroll = window.pageYOffset;
+  
+  if (currentScroll > 100) {
+    header.classList.add('shadow-lg');
+  } else {
+    header.classList.remove('shadow-lg');
+  }
+  
+  lastScroll = currentScroll;
+});
+
+</script>
+
+<!-- scripts -->
+<script src="script.js"></script>
+
+</body>
+</html>

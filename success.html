@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paiement réussi</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-family:system-ui,sans-serif;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  color:white;
+}
+
+.container{
+  width:100%;
+  max-width:700px;
+  padding:40px;
+}
+
+.icon{
+  font-size:90px;
+  margin-bottom:20px;
+}
+
+h1{
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+p{
+  color:#94a3b8;
+  font-size:18px;
+  margin-bottom:35px;
+  line-height:1.6;
+}
+
+.buttons{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:14px 28px;
+  border-radius:14px;
+  font-weight:600;
+  text-decoration:none;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+.home{
+  background:#facc15;
+  color:#111827;
+}
+
+.booking{
+  background:#14b8a6;
+  color:#111827;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="icon">✅</div>
+
+  <h1>Paiement réussi</h1>
+
+  <p>
+    Merci pour votre réservation.<br>
+    Votre paiement a été confirmé avec succès.
+  </p>
+
+  <div class="buttons">
+    <a href="index.html" class="btn home">
+      ⬅ Accueil
+    </a>
+
+    <a href="booking.html" class="btn booking">
+      ➕ Nouvelle réservation
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>
