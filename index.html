@@ -1,477 +1,773 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8" data-id="k5ww6tsj">
-<meta name="viewport" content="width=device-width, initial-scale=1.0" data-id="hqeguym8">
-<title data-id="f4jw3x7f">VTC IDF - Votre Chauffeur Privé 24h/24</title>
-<script src="https://cdn.tailwindcss.com" data-id="gtp4fxgi"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" data-id="3mp3g4yq">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" data-id="oh0jr6xj">
-<style data-id="d519tyz6">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VTC IDF - Votre Chauffeur Privé 24h/24</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+
+<style>
+
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
 
-.input-error {
-  border: 2px solid #ef4444 !important;
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
-}
 
-.whatsapp-btn {
-  display: block;
-  width: fit-content;
+/* =========================
+   BASE
+========================= */
 
-  margin: 20px auto; /* 👈 centre le bouton */
-
-  background: #25D366;
-  color: white;
-  font-weight: 600;
-
-  padding: 8px 14px;  /* 👈 plus petit */
-  border-radius: 999px;
-
-  text-decoration: none;
-  font-size: 14px; /* 👈 plus petit */
-
-  box-shadow: 0 6px 15px rgba(37, 211, 102, 0.25);
-  transition: all 0.25s ease;
-}
-
-.whatsapp-btn:hover {
-  background: #1ebe5d;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(37, 211, 102, 0.35);
-}
-/* ============================= */
-/* GOOGLE PLACES DROPDOWN FIX   */
-/* ============================= */
-
-/* Ancien autocomplete (pac) */
-.pac-container {
-  background: white !important;
-  color: #1a1a2e !important;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-  border: none !important;
-}
-
-.pac-item {
-  color: #1a1a2e !important;
-  padding: 10px !important;
-  font-size: 14px !important;
-}
-
-.pac-item:hover {
-  background: #f3f4f6 !important;
-  cursor: pointer;
-}
-
-.pac-item-query {
-  color: #1a1a2e !important;
-}
-
-/* Nouveau système Google (PlaceAutocompleteElement) */
-gmp-place-autocomplete {
-  --gmp-place-autocomplete-background-color: white;
-  --gmp-place-autocomplete-text-color: #1a1a2e;
+* {
+    box-sizing: border-box;
 }
 
 
-/* Dropdown moderne Google */
-.gm-style .gm-autocomplete {
-  background: white !important;
-  color: #1a1a2e !important;
+body {
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    background:#f9fafb;
 }
 
 
-gmp-place-autocomplete {
-  background: white !important;
-  color: black !important;
-}
 input,
 select,
 textarea {
-  color: #111 !important;
+    color:#111827 !important;
 }
+
 
 input::placeholder {
-  color: #9ca3af !important;
+    color:#9ca3af !important;
 }
 
-/* Force le style des inputs Google Places */
-.pac-target-input,
-input[autocomplete="off"] {
-  background: white !important;
-  color: #1a1a2e !important;
+
+
+/* =========================
+   COULEURS VTC
+========================= */
+
+:root {
+
+    --gold:#c9a227;
+    --gold-dark:#b8921f;
+    --night:#1a1a2e;
+    --blue:#16213e;
+
 }
 
-/* Dropdown Google Places */
-.pac-container {
-  z-index: 9999 !important;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-}
 
-/* Google Places dropdown FIX TOTAL */
-.pac-container {
-  background-color: #ffffff !important;
-  color: #1a1a2e !important;
-  border-radius: 12px !important;
-  border: 1px solid #e5e7eb !important;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
-  z-index: 999999 !important;
-}
 
-/* items */
-.pac-item {
-  background-color: #ffffff !important;
-  color: #1a1a2e !important;
-  padding: 10px !important;
-  font-family: 'Montserrat', sans-serif !important;
-  cursor: pointer !important;
-}
-
-/* hover */
-.pac-item:hover {
-  background-color: #f3f4f6 !important;
-}
-
-/* texte principal */
-.pac-item-query {
-  color: #1a1a2e !important;
-}
-
-/* suppression du dark mode google parfois injecté */
-.pac-container, .pac-container * {
-  background: #ffffff !important;
-  color: #1a1a2e !important;
-}
-body .pac-container {
-  background: white !important;
-}
-
-body {
-  font-family: 'Montserrat', sans-serif;
-}
-
-.hero-bg {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-}
+/* =========================
+   TEXTES GOLD
+========================= */
 
 .gold-text {
-  color: #c9a227;
+    color:var(--gold);
 }
+
 
 .gold-bg {
-  background-color: #c9a227;
+    background:var(--gold);
 }
+
 
 .gold-border {
-  border-color: #c9a227;
+    border-color:var(--gold);
 }
+
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero-bg {
+
+background:
+linear-gradient(
+135deg,
+#1a1a2e 0%,
+#16213e 50%,
+#0f3460 100%
+);
+
+}
+
+
+
+/* =========================
+   BOUTONS
+========================= */
+
 
 .btn-primary {
-  background-color: #c9a227;
-  color: #1a1a2e;
-  transition: all 0.3s ease;
+
+background:var(--gold);
+color:var(--night);
+transition:.3s ease;
+
 }
+
 
 .btn-primary:hover {
-  background-color: #b8921f;
-  transform: translateY(-2px);
+
+background:var(--gold-dark);
+transform:translateY(-2px);
+
 }
+
+
 
 .btn-outline {
-  border: 2px solid #c9a227;
-  color: #c9a227;
-  transition: all 0.3s ease;
+
+border:2px solid var(--gold);
+color:var(--gold);
+transition:.3s ease;
+
 }
+
 
 .btn-outline:hover {
-  background-color: #c9a227;
-  color: #1a1a2e;
+
+background:var(--gold);
+color:var(--night);
+
 }
 
-.service-card {
-  transition: all 0.3s ease;
+
+
+/* =========================
+   INPUT ERROR
+========================= */
+
+
+.input-error {
+
+border:2px solid #ef4444 !important;
+
+box-shadow:
+0 0 0 3px rgba(239,68,68,.2);
+
 }
 
-.service-card:hover {
-  transform: translateY(-8px);
+
+
+/* =========================
+   WHATSAPP
+========================= */
+
+
+.whatsapp-btn {
+
+display:block;
+width:max-content;
+
+margin:20px auto;
+
+background:#25D366;
+
+color:white;
+
+font-weight:600;
+
+padding:8px 14px;
+
+border-radius:999px;
+
+font-size:14px;
+
+text-decoration:none;
+
+transition:.25s;
+
+box-shadow:
+0 6px 15px rgba(37,211,102,.25);
+
 }
 
-.nav-link {
-  position: relative;
+
+
+.whatsapp-btn:hover {
+
+background:#1ebe5d;
+
+transform:translateY(-2px);
+
 }
 
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: #c9a227;
-  transition: width 0.3s ease;
+
+
+/* =========================
+   GOOGLE AUTOCOMPLETE PROPRE
+========================= */
+
+
+.pac-container {
+
+background:white !important;
+
+border:
+1px solid var(--gold) !important;
+
+border-radius:14px !important;
+
+box-shadow:
+0 15px 35px rgba(0,0,0,.18) !important;
+
+overflow:hidden !important;
+
+z-index:999999 !important;
+
 }
 
-.nav-link:hover::after {
-  width: 100%;
-}
-
-.phone-pulse {
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-.vehicle-card img {
-  transition: transform 0.5s ease;
-}
-
-.vehicle-card:hover img {
-  transform: scale(1.05);
-}
-
-.testimonial-card {
-  background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
-}
-
-.step-number {
-  background: linear-gradient(135deg, #c9a227 0%, #b8921f 100%);
-}
-
-.faq-item {
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.faq-item:last-child {
-  border-bottom: none;
-}
-
-.footer-link {
-  transition: color 0.3s ease;
-}
-
-.footer-link:hover {
-  color: #c9a227;
-}
-
-.social-icon {
-  transition: all 0.3s ease;
-}
-
-.social-icon:hover {
-  background-color: #c9a227;
-  color: #1a1a2e;
-  transform: translateY(-3px);
-}
-
-/* Swiper custom styles */
-.swiper-button-next, .swiper-button-prev {
-  color: #c9a227;
-  background: rgba(255,255,255,0.9);
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-}
-
-.swiper-button-next::after, .swiper-button-prev::after {
-  content: "" !important;
-}
-
-.swiper-button-next i, .swiper-button-prev i {
-  font-size: 18px;
-  color: #c9a227;
-}
-
-.swiper-pagination-bullet-active {
-  background-color: #c9a227 !important;
-}
-
-/* Accordion custom styles */
-.ac-header {
-  margin: 0;
-  padding: 0;
-}
-
-.ac-trigger {
-  width: 100%;
-  cursor: pointer;
-  background-color: transparent;
-  transition: color .25s ease;
-  position: relative;
-  text-decoration: none;
-  margin: 0;
-  border: 0;
-  outline: none;
-}
-
-.ac-panel {
-  overflow: hidden;
-  transition-property: height, visibility;
-  transition-timing-function: ease;
-}
-
-.ac.js-enabled .ac-panel {
-  visibility: hidden;
-}
-
-.ac.is-active .ac-panel {
-  visibility: visible;
-}
-
-.ac.is-active .fa-chevron-down {
-  transform: rotate(180deg);
-}
-
-/* Tab styles */
-.tab-content {
-  display: none;
-}
-
-.tab-content.active {
-  display: block;
-}
-
-.tab-buttons {
-  display: flex;
-  gap: 8px;
-  border-bottom: 2px solid #e5e7eb;
-  margin-bottom: 24px;
-}
-
-.tab-button {
-  padding: 12px 24px;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  color: #6b7280;
-  background: transparent;
-  border: none;
-  border-bottom: 3px solid transparent;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.tab-button:hover {
-  color: #1a1a2e;
-}
-
-.tab-button.active {
-  color: #c9a227;
-  border-bottom-color: #c9a227;
-}
-
-/* Submenu styles */
-.uibrainx-submenu {
-  position: absolute;
-  left: 0;
-  top: 100%;
-  background: white;
-  min-width: 200px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-  border-radius: 8px;
-  padding: 8px 0;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: all 0.3s ease;
-  z-index: 50;
-}
-
-.group:hover .uibrainx-submenu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.uibrainx-submenu li a {
-  display: block;
-  padding: 10px 20px;
-  color: #374151;
-  font-size: 14px;
-  font-weight: 500;
-  transition: all 0.2s ease;
-}
-
-.uibrainx-submenu li a:hover {
-  background-color: #f9fafb;
-  color: #c9a227;
-}
-
-/* Mobile menu */
-[data-menu-mobile] {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s ease;
-}
-
-[data-menu-mobile].open {
-  max-height: 500px;
-}
-
-[data-menu-mobile] ul ul {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-
-[data-menu-mobile] ul ul.open {
-  max-height: 200px;
-}
-
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #c9a227;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #b8921f;
-}
-
-/* FORCE GOOGLE AUTOCOMPLETE WHITE THEME (GLOBAL OVERRIDE) */
-.pac-container,
-.pac-container * {
-  background-color: #ffffff !important;
-  color: #1a1a2e !important;
-  border: none !important;
-  z-index: 999999 !important;
-}
 
 .pac-item {
-  padding: 12px !important;
-  cursor: pointer !important;
+
+background:white !important;
+
+color:var(--night) !important;
+
+padding:14px 16px !important;
+
+font-family:'Montserrat',sans-serif !important;
+
+font-size:14px !important;
+
+border-bottom:
+1px solid #eeeeee !important;
+
+cursor:pointer !important;
+
 }
 
-.pac-item:hover {
-  background-color: #f3f4f6 !important;
-}
+
 
 .pac-item-query {
-  color: #1a1a2e !important;
+
+color:var(--night) !important;
+
+font-weight:700 !important;
+
 }
 
-/* NEW GOOGLE (PlaceAutocompleteElement) */
+
+
+.pac-item span {
+
+color:#6b7280 !important;
+
+}
+
+
+
+.pac-item:hover {
+
+background:#fff8e1 !important;
+
+}
+
+
+
+/* Nouveau Google Places */
+
 gmp-place-autocomplete {
-  --gmp-place-autocomplete-background-color: #ffffff !important;
-  --gmp-place-autocomplete-text-color: #1a1a2e !important;
+
+--gmp-place-autocomplete-background-color:white;
+
+--gmp-place-autocomplete-text-color:#1a1a2e;
+
+}
+
+
+
+/* =========================
+   CARTES SERVICES
+========================= */
+
+
+.service-card {
+
+transition:.3s ease;
+
+}
+
+
+.service-card:hover {
+
+transform:translateY(-8px);
+
+}
+
+
+
+/* =========================
+   VEHICULES
+========================= */
+
+
+.vehicle-card img {
+
+transition:.5s ease;
+
+}
+
+
+.vehicle-card:hover img {
+
+transform:scale(1.05);
+
+}
+
+
+
+/* =========================
+   FOOTER
+========================= */
+
+
+.footer-link {
+
+transition:.3s;
+
+}
+
+
+.footer-link:hover {
+
+color:var(--gold);
+
+}
+
+/* =========================
+   SWIPER
+========================= */
+
+
+.swiper-button-next,
+.swiper-button-prev {
+
+color:var(--gold) !important;
+
+background:white;
+
+width:50px;
+
+height:50px;
+
+border-radius:50%;
+
+box-shadow:
+0 5px 20px rgba(0,0,0,.15);
+
+}
+
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+
+display:none;
+
+}
+
+
+.swiper-pagination-bullet-active {
+
+background:var(--gold) !important;
+
+}
+
+
+
+/* =========================
+   NUMERO ETAPES
+========================= */
+
+
+.step-number {
+
+background:
+linear-gradient(
+135deg,
+var(--gold),
+var(--gold-dark)
+);
+
+}
+
+
+
+/* =========================
+   TEMOIGNAGES
+========================= */
+
+
+.testimonial-card {
+
+background:
+linear-gradient(
+145deg,
+#ffffff,
+#f8f9fa
+);
+
+}
+
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+
+.nav-link {
+
+position:relative;
+
+}
+
+
+.nav-link::after {
+
+content:"";
+
+position:absolute;
+
+bottom:-5px;
+
+left:0;
+
+height:2px;
+
+width:0;
+
+background:var(--gold);
+
+transition:.3s;
+
+}
+
+
+.nav-link:hover::after {
+
+width:100%;
+
+}
+
+
+
+/* =========================
+   ANIMATION TELEPHONE
+========================= */
+
+
+.phone-pulse {
+
+animation:pulse 2s infinite;
+
+}
+
+
+@keyframes pulse {
+
+0%,100% {
+
+transform:scale(1);
+
+}
+
+
+50% {
+
+transform:scale(1.05);
+
+}
+
+}
+
+
+
+/* =========================
+   FAQ
+========================= */
+
+
+.faq-item {
+
+border-bottom:
+1px solid #e5e7eb;
+
+}
+
+
+.faq-item:last-child {
+
+border-bottom:none;
+
+}
+
+
+.ac-trigger {
+
+width:100%;
+
+cursor:pointer;
+
+background:none;
+
+border:0;
+
+text-align:left;
+
+}
+
+
+
+.ac-panel {
+
+overflow:hidden;
+
+transition:.3s ease;
+
+}
+
+
+
+.ac.js-enabled .ac-panel {
+
+visibility:hidden;
+
+}
+
+
+.ac.is-active .ac-panel {
+
+visibility:visible;
+
+}
+
+
+.ac.is-active .fa-chevron-down {
+
+transform:rotate(180deg);
+
+}
+
+
+
+/* =========================
+   ONGLETS
+========================= */
+
+
+.tab-content {
+
+display:none;
+
+}
+
+
+.tab-content.active {
+
+display:block;
+
+}
+
+
+.tab-buttons {
+
+display:flex;
+
+gap:8px;
+
+border-bottom:
+2px solid #e5e7eb;
+
+margin-bottom:24px;
+
+}
+
+
+.tab-button {
+
+padding:12px 24px;
+
+font-weight:600;
+
+font-size:14px;
+
+color:#6b7280;
+
+background:none;
+
+border:none;
+
+cursor:pointer;
+
+border-bottom:
+3px solid transparent;
+
+transition:.3s;
+
+}
+
+
+.tab-button:hover {
+
+color:var(--night);
+
+}
+
+
+.tab-button.active {
+
+color:var(--gold);
+
+border-bottom-color:var(--gold);
+
+}
+
+
+
+/* =========================
+   SOUS MENU
+========================= */
+
+
+.uibrainx-submenu {
+
+position:absolute;
+
+top:100%;
+
+left:0;
+
+background:white;
+
+min-width:200px;
+
+border-radius:8px;
+
+box-shadow:
+0 10px 40px rgba(0,0,0,.15);
+
+padding:8px 0;
+
+opacity:0;
+
+visibility:hidden;
+
+transform:translateY(10px);
+
+transition:.3s;
+
+z-index:50;
+
+}
+
+
+.group:hover .uibrainx-submenu {
+
+opacity:1;
+
+visibility:visible;
+
+transform:translateY(0);
+
+}
+
+
+.uibrainx-submenu a {
+
+display:block;
+
+padding:10px 20px;
+
+color:#374151;
+
+transition:.2s;
+
+}
+
+
+.uibrainx-submenu a:hover {
+
+background:#f9fafb;
+
+color:var(--gold);
+
+}
+
+
+
+/* =========================
+   MENU MOBILE
+========================= */
+
+
+[data-menu-mobile] {
+
+max-height:0;
+
+overflow:hidden;
+
+transition:.4s;
+
+}
+
+
+[data-menu-mobile].open {
+
+max-height:500px;
+
+}
+
+
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+
+html {
+
+scroll-behavior:smooth;
+
+}
+
+
+::-webkit-scrollbar {
+
+width:8px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+background:#f1f1f1;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+background:var(--gold);
+
+border-radius:10px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+background:var(--gold-dark);
+
 }
 
 </style>
@@ -717,11 +1013,18 @@ gmp-place-autocomplete {
     </p>
   </div>
 
-  <!-- BUTTON -->
   <button id="payBtn"
-    class="w-full bg-black text-white p-3 rounded-xl">
-    Réserver et payer
-  </button>
+class="w-full bg-black text-white p-3 rounded-xl flex justify-center items-center gap-2">
+
+<span id="payText">
+Réserver et payer
+</span>
+
+<span id="loader" class="hidden">
+⏳
+</span>
+
+</button>
   
   <!-- WHATSAPP BUTTON -->
 <a id="whatsappBtn"
@@ -732,8 +1035,11 @@ gmp-place-autocomplete {
   💬 WhatsApp en cas de problème
 </a>
 
+
 </div>
 </section>
+
+
 
 <!-- Stats Section -->
 <section class="py-16 bg-white" data-id="as2v1wpg">
@@ -1020,7 +1326,7 @@ gmp-place-autocomplete {
               </div>
               <p class="text-gray-500 text-sm mb-4" data-id="savs1orj">Le summum du luxe électrique pour vos voyages en Île-de-France et au-delà.</p>
               <div class="flex items-center justify-between" data-id="6dz33lrd">
-                <p class="text-2xl font-bold gold-text" data-id="ixbikxyy">À partir de 85€</p>
+                <p class="text-2xl font-bold gold-text" data-id="ixbikxyy"></p>
                 <a href="#reservation" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold" data-id="v1mccmuz">Réserver</a>
               </div>
             </div>
@@ -1887,7 +2193,5 @@ window.addEventListener('scroll', () => {
 </script>
 
 <!-- scripts -->
-<script src="script.js"></script>
-
-</body>
+<script src="script.js?v=999"></script></body>
 </html>
