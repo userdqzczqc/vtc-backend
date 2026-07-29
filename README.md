@@ -29,6 +29,3 @@ Le client remplit le formulaire de réservation.
 Les adresses sont vérifiées avec Google Maps puis la distance est calculée automatiquement afin d'obtenir une estimation du prix.
 
 Le paiement peut être effectué en ligne via Stripe.
-
-
-## 📁 Structure du projet
