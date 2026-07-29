@@ -1,324 +1,643 @@
 "use strict";
 
-// =====================
-// GLOBALS
-// =====================
-let departureInput, arrivalInput;
-let distanceInput, priceValue, paymentMethod;
+/* =====================
+   CONFIG
+===================== */
+
+const API_URL = "https://vtc-backend-gq26.onrender.com";
+
+
+/* =====================
+   GLOBALS
+===================== */
+
+let departureInput;
+let arrivalInput;
+
+let distanceInput;
+let priceValue;
+let paymentMethod;
+
+let departurePlace = null;
+let arrivalPlace = null;
+
 let currentKm = 0;
 
-// =====================
-// CLEAN PHONE + INIT
-// =====================
+
+/* =====================
+   INIT
+===================== */
+
 document.addEventListener("DOMContentLoaded", () => {
-  const payBtn = document.getElementById("payBtn");
-  const whatsappBtn = document.getElementById("whatsappBtn");
 
-  if (payBtn && whatsappBtn) {
-    payBtn.addEventListener("click", () => {
-      const nom = document.getElementById("nom")?.value || "";
-      const depart = departureInput?.value || "";
-      const arrival = arrivalInput?.value || "";
-      const price = priceValue?.innerText || "";
 
-      const message = `Bonjour, je suis ${nom}. Réservation : ${depart} → ${arrival} pour ${price}`;
+    departureInput = document.getElementById("departure-input");
+    arrivalInput = document.getElementById("arrival-input");
 
-      whatsappBtn.href = `https://wa.me/33634180608?text=${encodeURIComponent(message)}`;
-    });
-  }
+    distanceInput = document.getElementById("trip-distance");
+    priceValue = document.getElementById("price-estimate-value");
 
-  // INIT DOM
-  departureInput = document.getElementById("departure-input");
-  arrivalInput = document.getElementById("arrival-input");
-  distanceInput = document.getElementById("trip-distance");
-  priceValue = document.getElementById("price-estimate-value");
-  paymentMethod = document.getElementById("payment-method");
+    paymentMethod = document.getElementById("payment-method");
 
-  const payBtn = document.getElementById("payBtn");
-  if (payBtn) payBtn.addEventListener("click", handlePayment);
 
-  if (departureInput && arrivalInput) {
-    departureInput.addEventListener("input", updateEstimate);
-    arrivalInput.addEventListener("input", updateEstimate);
-  }
+    const payBtn = document.getElementById("payBtn");
 
-  // 🔥 DATE MIN (interdit passé)
-  const dateInput = document.getElementById("pickup-date");
 
-  if (dateInput) {
-    const now = new Date();
-    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-    dateInput.min = now.toISOString().slice(0, 16);
-  }
+    if(payBtn){
+        payBtn.addEventListener("click", handlePayment);
+    }
 
-  console.log("Booking form OK");
+
+    console.log("Booking OK");
+
 });
 
-// =====================
-// GOOGLE AUTOCOMPLETE
-// =====================
-function initGoogleAutocomplete() {
-  departureInput = document.getElementById("departure-input");
-  arrivalInput = document.getElementById("arrival-input");
 
-  if (!departureInput || !arrivalInput) return;
 
-  new google.maps.places.Autocomplete(departureInput, {
-    componentRestrictions: { country: "fr" }
-  });
+/* =====================
+ GOOGLE AUTOCOMPLETE
+===================== */
 
-  new google.maps.places.Autocomplete(arrivalInput, {
-    componentRestrictions: { country: "fr" }
-  });
-}
 
-window.initGoogleAutocomplete = initGoogleAutocomplete;
+function initGoogleAutocomplete(){
 
-// =====================
-  // WHATSAPP
-  // =====================
- const whatsappBtn = document.getElementById("whatsappBtn");
 
-if (payBtn && whatsappBtn) {
-  payBtn.addEventListener("click", () => {
-
-    const nom = document.getElementById("nom")?.value || "";
-    const depart = departureInput?.value || "";
-    const arrival = arrivalInput?.value || "";
-    const price = priceValue?.innerText || "";
-
-    const message = `Bonjour, je suis ${nom}. Réservation : ${depart} → ${arrival} pour ${price}`;
-
-    const url = `https://wa.me/33634180608?text=${encodeURIComponent(message)}`;
-
-    whatsappBtn.href = url;
-  });
-}
-
-// =====================
-// CHAMP ROUGE
-// =====================
-function setError(el) {
-  if (!el) return;
-  el.classList.add("border-red-500", "ring-2", "ring-red-400");
-}
-
-function clearError(el) {
-  if (!el) return;
-  el.classList.remove("border-red-500", "ring-2", "ring-red-400");
-}
-
-// =====================
-// VALIDATION
-// =====================
-function validate() {
-  const fields = [
-    "nom",
-    "telephone",
-    "email",
-    "departure-input",
-    "arrival-input",
-    "pickup-date"
-  ];
-
-  let ok = true;
-
-  fields.forEach(id => {
-    const el = document.getElementById(id);
-
-    if (!el || !el.value.trim()) {
-      ok = false;
-      setError(el);
-    } else {
-      clearError(el);
+    if(!departureInput || !arrivalInput){
+        console.log("Google input absent");
+        return;
     }
-  });
 
-  return ok;
+
+
+    const options = {
+
+        componentRestrictions:{
+            country:"fr"
+        },
+
+        fields:[
+            "formatted_address",
+            "geometry"
+        ]
+
+    };
+
+
+
+    const departureAutocomplete =
+    new google.maps.places.Autocomplete(
+        departureInput,
+        options
+    );
+
+
+
+    const arrivalAutocomplete =
+    new google.maps.places.Autocomplete(
+        arrivalInput,
+        options
+    );
+
+
+
+
+    departureAutocomplete.addListener(
+        "place_changed",
+        ()=>{
+
+            departurePlace =
+            departureAutocomplete.getPlace();
+
+
+            updateEstimate();
+
+        }
+    );
+
+
+
+    arrivalAutocomplete.addListener(
+        "place_changed",
+        ()=>{
+
+            arrivalPlace =
+            arrivalAutocomplete.getPlace();
+
+
+            updateEstimate();
+
+        }
+    );
+
 }
 
-// =====================
-// DISTANCE
-// =====================
-async function getDistance(depart, arrival) {
-  return new Promise((resolve, reject) => {
-    const service = new google.maps.DistanceMatrixService();
 
-    service.getDistanceMatrix(
-      {
-        origins: [depart],
-        destinations: [arrival],
-        travelMode: google.maps.TravelMode.DRIVING,
-        unitSystem: google.maps.UnitSystem.METRIC
-      },
-      (res, status) => {
-        if (status !== "OK") return reject(status);
+window.initGoogleAutocomplete =
+initGoogleAutocomplete;
 
-        const el = res.rows?.[0]?.elements?.[0];
 
-        if (!el || el.status !== "OK" || !el.distance) {
-          return reject("No distance");
+
+
+
+/* =====================
+ DISTANCE GOOGLE
+===================== */
+
+
+function getDistance(){
+
+
+    return new Promise((resolve,reject)=>{
+
+
+        if(
+            !departurePlace?.geometry ||
+            !arrivalPlace?.geometry
+        ){
+
+            reject("Adresse invalide");
+            return;
+
         }
 
-        resolve(el.distance.value / 1000);
-      }
-    );
-  });
-}
 
-// =====================
-// PRICE
-// =====================
-function calculatePrice(km) {
-  const base = 5;
-  const perKm = 2;
 
-  if (!km || km <= 0) return 0;
-  if (km > 200) return 0;
+        const service =
+        new google.maps.DistanceMatrixService();
 
-  return Math.round(base + km * perKm);
-}
 
-// =====================
-// UPDATE ESTIMATE
-// =====================
-async function updateEstimate() {
-  const dep = departureInput?.value?.trim();
-  const arr = arrivalInput?.value?.trim();
 
-  if (!dep || !arr) return;
+        service.getDistanceMatrix({
 
-  try {
-    const km = await getDistance(dep, arr);
+            origins:[
+                departurePlace.geometry.location
+            ],
 
-    if (!km || km <= 0) throw new Error("Invalid distance");
+            destinations:[
+                arrivalPlace.geometry.location
+            ],
 
-    currentKm = km;
+            travelMode:
+            google.maps.TravelMode.DRIVING,
 
-    const price = calculatePrice(km);
 
-    if (distanceInput) distanceInput.value = km.toFixed(1);
-    if (priceValue) priceValue.textContent = price + "€";
+            unitSystem:
+            google.maps.UnitSystem.METRIC
 
-  } catch (err) {
-    console.log("Distance error:", err);
 
-    currentKm = 0;
-    if (distanceInput) distanceInput.value = "";
-    if (priceValue) priceValue.textContent = "Calcul impossible";
-  }
-}
-// =====================
-// HANDLE PAYMENT
-// =====================
-async function handlePayment(e) {
-  e.preventDefault();
+        },
 
-  const nomEl = document.getElementById("nom");
-  const telEl = document.getElementById("telephone");
-  const emailEl = document.getElementById("email");
-  const depEl = document.getElementById("departure-input");
-  const arrEl = document.getElementById("arrival-input");
-  const dateEl = document.getElementById("pickup-date");
-  
-  const km = currentKm;
+        (response,status)=>{
 
-if (!km || km < 0.05) {
-  alert("Distance non calculée, veuillez réessayer");
-  return;
-}
-const price = calculatePrice(km);
 
-  // 🔴 RESET ERREURS (DATE INCLUSE)
-  [nomEl, telEl, emailEl, depEl, arrEl, dateEl].forEach(clearError);
+            if(status !== "OK"){
 
-  if (!validate()) {
-    alert("Champs manquants");
-    return;
-  }
+                reject(status);
+                return;
 
-  const nom = nomEl.value.trim();
-  const telephone = telEl.value.trim();
-  const email = emailEl.value.trim();
-  const dep = depEl.value.trim();
-  const arr = arrEl.value.trim();
-  const pickupDate = dateEl.value;
+            }
 
-  // 🔥 DATE CHECK + CHAMP ROUGE
-  const now = new Date();
-  now.setSeconds(0, 0);
 
-  if (!pickupDate || selected < now) {
-    setError(dateEl);
-    alert("Date invalide");
-    return;
-  }
 
-  const km = currentKm;
+            const element =
+            response.rows[0]
+            ?.elements[0];
 
-  if (!km || km < 0.05 || km > 200) {
-    setError(depEl);
-    setError(arrEl);
-    alert("Distance invalide");
-    return;
-  }
 
-  const price = calculatePrice(km);
 
-  // 💰 CASH
-  if (paymentMethod?.value === "cash") {
-    const res = await fetch("https://mon-backend-vtc.onrender.com/api/reservations", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        nom,
-        telephone,
-        email,
-        depart: dep,
-        destination: arr,
-        distance: km,
-        pickupDate,
-        price,
-        paymentMethod: "cash",
-        status: "pending"
-      })
+            if(!element ||
+               element.status !== "OK"){
+
+                reject("Distance impossible");
+                return;
+
+            }
+
+
+
+            resolve(
+                element.distance.value / 1000
+            );
+
+
+        });
+
+
     });
 
-    if (!res.ok) {
-      alert("Erreur réservation");
-      return;
+
+}
+
+
+
+
+
+/* =====================
+ PRIX VTC
+===================== */
+
+
+function calculatePrice(km){
+
+    km = Number(km);
+
+    if(!km || km <= 0){
+        return 0;
     }
 
-    window.location.href = "/success.html";
-    return;
-  }
 
-  // 💳 STRIPE
-  const resStripe = await fetch(
-    "https://mon-backend-vtc.onrender.com/create-checkout-session",
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    let price;
+
+
+    if(km <= 3){
+
+        price = 10;
+
+    } 
+    else if(km <= 10){
+
+        price = 10 + ((km - 3) * 2);
+
+    }
+    else if(km <= 20){
+
+        price = 24 + ((km - 10) * 2);
+
+    }
+    else {
+
+        price = 44 + ((km - 20) * 2);
+
+    }
+
+
+    return Math.round(price);
+
+}
+
+
+
+
+
+
+
+/* =====================
+ UPDATE ESTIMATION
+===================== */
+
+
+async function updateEstimate(){
+
+
+    if(
+        !departurePlace ||
+        !arrivalPlace
+    ){
+
+        return;
+
+    }
+
+
+
+    try{
+
+
+        const km =
+        await getDistance();
+
+
+
+        currentKm = km;
+
+
+
+        const price =
+        calculatePrice(km);
+
+
+
+        if(distanceInput){
+
+            distanceInput.value =
+            Math.ceil(km);
+
+        }
+
+
+
+        if(priceValue){
+
+            priceValue.innerText =
+            price + "€";
+
+        }
+
+
+
+        console.log(
+            "Distance:",
+            km,
+            "Prix:",
+            price
+        );
+
+
+    }
+
+
+    catch(error){
+
+        console.log(error);
+
+    }
+
+
+}
+
+
+
+
+
+
+
+/* =====================
+ PAYMENT
+===================== */
+
+
+async function handlePayment(e){
+
+
+    e.preventDefault();
+
+const payBtn = document.getElementById("payBtn");
+const payText = document.getElementById("payText");
+const loader = document.getElementById("loader");
+
+
+if(payBtn){
+    payBtn.disabled = true;
+    payText.textContent = "Connexion paiement...";
+    loader.classList.remove("hidden");
+}
+
+    if(!currentKm){
+
+        alert(
+        "Veuillez sélectionner les adresses dans Google"
+        );
+
+        return;
+
+    }
+
+
+
+
+    const price =
+    calculatePrice(currentKm);
+
+
+
+    const nom =
+    document.getElementById("nom")
+    ?.value.trim();
+
+
+
+    const telephone =
+    document.getElementById("telephone")
+    ?.value.trim();
+
+
+
+    const email =
+    document.getElementById("email")
+    ?.value.trim();
+
+
+
+    const depart =
+    departurePlace.formatted_address;
+
+
+
+    const destination =
+    arrivalPlace.formatted_address;
+
+
+
+    const pickupDate =
+    document.getElementById("pickup-date")
+    ?.value;
+
+
+
+
+    if(!pickupDate){
+
+        alert(
+        "Choisissez une date"
+        );
+
+        return;
+
+    }
+
+
+
+
+    const dataReservation = {
+
+
         nom,
+
+        telephone,
+
         email,
-        distance: km,
+
+        depart,
+
+        destination,
+
+        distance:
+        Math.ceil(currentKm),
+
+
         pickupDate,
+
         price
-      })
+
+
+    };
+
+
+
+
+
+    // ESPÈCES
+
+    if(paymentMethod.value === "cash"){
+
+
+
+        const response =
+        await fetch(
+            `${API_URL}/api/reservations`,
+            {
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":
+                "application/json"
+            },
+
+
+            body:JSON.stringify({
+
+                ...dataReservation,
+
+                paymentMethod:"cash",
+
+                status:"pending"
+
+            })
+
+
+        });
+
+
+
+        if(response.ok){
+
+            window.location.href =
+            "/success.html";
+
+        }
+
+        else{
+
+            alert(
+            "Erreur réservation"
+            );
+
+        }
+
+
+        return;
+
     }
-  );
 
-  if (!resStripe.ok) {
-    alert("Erreur Stripe");
-    return;
-  }
 
-  const data = await resStripe.json();
 
-  if (data.url) {
+
+
+
+
+    // STRIPE
+
+
+    const response =
+    await fetch(
+        `${API_URL}/create-checkout-session`,
+        {
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":
+            "application/json"
+        },
+
+
+        body:JSON.stringify({
+
+            price,
+
+            email
+
+        })
+
+
+    });
+
+
+
+    const data =
+    await response.json();
+
+
+
+    if(data.url){
+
+    payText.textContent = "Ouverture du paiement...";
+
     window.location.href = data.url;
-  } else {
-    alert("Erreur paiement");
-  }
+
+}
+
+    else{
+
+        alert(
+        "Erreur Stripe"
+        );
+
+    }
+
+
+
+}
+
+
+
+
+
+
+/* =====================
+ WHATSAPP
+===================== */
+
+
+const whatsappBtn =
+document.getElementById("whatsappBtn");
+
+
+if(whatsappBtn){
+
+
+whatsappBtn.addEventListener("click",()=>{
+
+
+const nom =
+document.getElementById("nom")?.value || "";
+
+
+const message = 
+`Bonjour, je souhaite réserver une course.
+
+Nom : ${nom}
+
+Départ :
+${departurePlace?.formatted_address || ""}
+
+Arrivée :
+${arrivalPlace?.formatted_address || ""}
+
+Prix estimé :
+${priceValue?.innerText || "0€"}`;
+
+
+
+whatsappBtn.href =
+"https://wa.me/33634180608?text="
++
+encodeURIComponent(message);
+
+
+
+});
+
+
 }
