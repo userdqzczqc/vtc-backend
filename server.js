@@ -5,12 +5,8 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 
-const stripe = require("stripe")(
-process.env.STRIPE_SECRET_KEY
-);
-
-const sendReservationEmail =
-require("./email");
+const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
+const sendReservationEmail = require("./email");
 
 const app = express();
 
@@ -38,29 +34,17 @@ DATABASE
 mongoose
 .connect(process.env.MONGO_URL)
 .then(() => {
-
-```
-    console.log("MongoDB OK");
-
+console.log("MongoDB OK");
 })
 .catch((err) => {
-
-    console.error(
-        "MongoDB ERROR:",
-        err
-    );
-
+console.error("MongoDB ERROR:", err);
 });
-```
 
 /* =========================
 MODEL
 ========================= */
 
-const Reservation =
-mongoose.model(
-"Reservation",
-{
+const Reservation = mongoose.model("Reservation", {
 nom: String,
 telephone: String,
 email: String,
@@ -72,44 +56,27 @@ distance: Number,
 paymentMethod: String,
 status: String,
 ref: String
-}
-);
+});
 
 /* =========================
 PHONE
 ========================= */
 
 function normalizeFrenchPhone(number) {
+if (!number) {
+return "";
+}
 
 ```
-if (!number) {
-    return "";
-}
-
-let phone =
-    String(number)
-        .trim()
-        .replace(/[\s.\-()]/g, "");
-
+let phone = String(number)
+    .trim()
+    .replace(/[\s.\-()]/g, "");
 
 if (phone.startsWith("+33")) {
-
-    phone =
-        "0" +
-        phone.substring(3);
-
+    phone = "0" + phone.substring(3);
+} else if (phone.startsWith("0033")) {
+    phone = "0" + phone.substring(4);
 }
-
-else if (
-    phone.startsWith("0033")
-) {
-
-    phone =
-        "0" +
-        phone.substring(4);
-
-}
-
 
 return phone;
 ```
@@ -117,287 +84,175 @@ return phone;
 }
 
 function isValidFrenchPhone(number) {
-
-```
-const phone =
-    normalizeFrenchPhone(number);
-
+const phone = normalizeFrenchPhone(number);
 return /^0[1-9][0-9]{8}$/.test(phone);
-```
-
 }
 
 /* =========================
-RESERVATION ESPÈCES
+TEST SERVER
 ========================= */
 
-app.post(
-"/api/reservations",
-async (req, res) => {
+app.get("/", (req, res) => {
+res.json({
+success: true,
+message: "VTC Backend fonctionne"
+});
+});
+
+/* =========================
+RESERVATION ESPECES
+========================= */
+
+app.post("/api/reservations", async (req, res) => {
+try {
+console.log("================================");
+console.log("NOUVELLE RESERVATION");
+console.log("BODY RECU :", req.body);
 
 ```
-    try {
-
-        console.log(
-            "================================"
-        );
-
-        console.log(
-            "📥 NOUVELLE RESERVATION"
-        );
-
-        console.log(
-            "BODY REÇU :",
-            req.body
-        );
-
-
-        const {
-            nom,
-            telephone,
-            email,
-            depart,
-            destination,
-            pickupDate,
-            price,
-            distance,
-            paymentMethod
-        } = req.body;
-
-
-        /* =========================
-           VERIFICATION CHAMPS
-        ========================= */
-
-        const missingFields = [];
-
-
-        if (!nom) {
-            missingFields.push("nom");
-        }
-
-        if (!telephone) {
-            missingFields.push("telephone");
-        }
-
-        if (!email) {
-            missingFields.push("email");
-        }
-
-        if (!depart) {
-            missingFields.push("depart");
-        }
-
-        if (!destination) {
-            missingFields.push("destination");
-        }
-
-        if (!pickupDate) {
-            missingFields.push("pickupDate");
-        }
-
-
-        if (missingFields.length > 0) {
-
-            console.error(
-                "❌ CHAMPS MANQUANTS :",
-                missingFields
-            );
-
-
-            return res.status(400).json({
-
-                error:
-                    "Champs manquants",
-
-                missing:
-                    missingFields
-
-            });
-
-        }
-
-
-        /* =========================
-           TELEPHONE
-        ========================= */
-
-        const normalizedPhone =
-            normalizeFrenchPhone(
-                telephone
-            );
-
-
-        if (
-            !isValidFrenchPhone(
-                normalizedPhone
-            )
-        ) {
-
-            console.error(
-                "❌ NUMERO INVALIDE :",
-                telephone
-            );
-
-
-            return res.status(400).json({
-
-                error:
-                    "Numéro invalide",
-
-                telephone:
-                    telephone
-
-            });
-
-        }
-
-
-        /* =========================
-           PAYMENT
-        ========================= */
-
-        console.log(
-            "💳 PAYMENT METHOD :",
-            paymentMethod
-        );
-
-
-        /* =========================
-           REFERENCE
-        ========================= */
-
-        const ref =
-            "FACT-" +
-            Math.floor(
-                100000 +
-                Math.random() * 900000
-            );
-
-
-        /* =========================
-           RESERVATION
-        ========================= */
-
-        const reservation =
-            new Reservation({
-
-                nom,
-
-                telephone:
-                    normalizedPhone,
-
-                email,
-
-                depart,
-
-                destination,
-
-                pickupDate,
-
-                price:
-                    Number(price) || 0,
-
-                distance:
-                    Number(distance) || 0,
-
-                paymentMethod,
-
-                status:
-                    "pending",
-
-                ref
-
-            });
-
-
-        await reservation.save();
-
-
-        console.log(
-            "✅ RESERVATION ENREGISTREE :",
-            ref
-        );
-
-
-        /* =========================
-           EMAIL
-        ========================= */
-
-        await sendReservationEmail({
-
-            nom,
-
-            telephone:
-                normalizedPhone,
-
-            email,
-
-            depart,
-
-            destination,
-
-            pickupDate,
-
-            price:
-                Number(price) || 0,
-
-            distance:
-                Number(distance) || 0,
-
-            paymentMethod,
-
-            status:
-                "pending",
-
-            ref
-
-        });
-
-
-        console.log(
-            "✅ EMAILS ENVOYES"
-        );
-
-
-        /* =========================
-           RESPONSE
-        ========================= */
-
-        return res.json({
-
-            success:
-                true,
-
-            ref,
-
-            reservation
-
-        });
-
+    const {
+        nom,
+        telephone,
+        email,
+        depart,
+        destination,
+        pickupDate,
+        price,
+        distance,
+        paymentMethod
+    } = req.body;
+
+    /* Champs obligatoires */
+
+    const missingFields = [];
+
+    if (!nom) {
+        missingFields.push("nom");
     }
 
-    catch (err) {
+    if (!telephone) {
+        missingFields.push("telephone");
+    }
 
+    if (!email) {
+        missingFields.push("email");
+    }
+
+    if (!depart) {
+        missingFields.push("depart");
+    }
+
+    if (!destination) {
+        missingFields.push("destination");
+    }
+
+    if (!pickupDate) {
+        missingFields.push("pickupDate");
+    }
+
+    if (missingFields.length > 0) {
         console.error(
-            "❌ RESERVATION ERROR:",
-            err
+            "CHAMPS MANQUANTS :",
+            missingFields
         );
 
-
-        return res.status(500).json({
-
-            error:
-                "Erreur serveur"
-
+        return res.status(400).json({
+            error: "Champs manquants",
+            missing: missingFields
         });
-
     }
 
+    /* Téléphone */
+
+    const normalizedPhone =
+        normalizeFrenchPhone(telephone);
+
+    if (!isValidFrenchPhone(normalizedPhone)) {
+        console.error(
+            "NUMERO INVALIDE :",
+            telephone
+        );
+
+        return res.status(400).json({
+            error: "Numéro invalide"
+        });
+    }
+
+    console.log(
+        "PAYMENT METHOD :",
+        paymentMethod
+    );
+
+    /* Référence */
+
+    const ref =
+        "FACT-" +
+        Math.floor(
+            100000 +
+            Math.random() * 900000
+        );
+
+    /* Création réservation */
+
+    const reservation =
+        new Reservation({
+            nom: nom,
+            telephone: normalizedPhone,
+            email: email,
+            depart: depart,
+            destination: destination,
+            pickupDate: pickupDate,
+            price: Number(price) || 0,
+            distance: Number(distance) || 0,
+            paymentMethod: paymentMethod,
+            status: "pending",
+            ref: ref
+        });
+
+    await reservation.save();
+
+    console.log(
+        "RESERVATION ENREGISTREE :",
+        ref
+    );
+
+    /* Email */
+
+    await sendReservationEmail({
+        nom: nom,
+        telephone: normalizedPhone,
+        email: email,
+        depart: depart,
+        destination: destination,
+        pickupDate: pickupDate,
+        price: Number(price) || 0,
+        distance: Number(distance) || 0,
+        paymentMethod: paymentMethod,
+        status: "pending",
+        ref: ref
+    });
+
+    console.log("EMAILS ENVOYES");
+
+    return res.json({
+        success: true,
+        ref: ref,
+        reservation: reservation
+    });
+
+} catch (err) {
+    console.error(
+        "RESERVATION ERROR :",
+        err
+    );
+
+    return res.status(500).json({
+        error: "Erreur serveur"
+    });
 }
 ```
 
-);
+});
 
 /* =========================
 STRIPE CHECKOUT
@@ -406,115 +261,67 @@ STRIPE CHECKOUT
 app.post(
 "/create-checkout-session",
 async (req, res) => {
+try {
+const {
+price,
+email
+} = req.body;
 
 ```
-    try {
-
-        const {
-            price,
-            email
-        } = req.body;
-
-
         const amount =
             Math.round(
                 Number(price) * 100
             );
 
-
-        if (
-            !amount ||
-            amount <= 0
-        ) {
-
+        if (!amount || amount <= 0) {
             return res.status(400).json({
-
-                error:
-                    "Prix invalide"
-
+                error: "Prix invalide"
             });
-
         }
 
-
         const session =
-            await stripe
-                .checkout
-                .sessions
-                .create({
+            await stripe.checkout.sessions.create({
+                payment_method_types: ["card"],
+                mode: "payment",
+                customer_email: email,
 
-                    payment_method_types:
-                        ["card"],
+                line_items: [
+                    {
+                        price_data: {
+                            currency: "eur",
 
-                    mode:
-                        "payment",
-
-                    customer_email:
-                        email,
-
-                    line_items: [
-
-                        {
-
-                            price_data: {
-
-                                currency:
-                                    "eur",
-
-                                product_data: {
-
-                                    name:
-                                        "Course VTC"
-
-                                },
-
-                                unit_amount:
-                                    amount
-
+                            product_data: {
+                                name: "Course VTC"
                             },
 
-                            quantity:
-                                1
+                            unit_amount: amount
+                        },
 
-                        }
+                        quantity: 1
+                    }
+                ],
 
-                    ],
+                success_url:
+                    "https://my-resa.com/success.html",
 
-                    success_url:
-                        "https://my-resa.com/success.html",
-
-                    cancel_url:
-                        "https://my-resa.com/cancel.html"
-
-                });
-
+                cancel_url:
+                    "https://my-resa.com/cancel.html"
+            });
 
         return res.json({
-
-            url:
-                session.url
-
+            url: session.url
         });
 
-    }
-
-    catch (err) {
-
+    } catch (err) {
         console.error(
-            "❌ STRIPE ERROR:",
+            "STRIPE ERROR :",
             err
         );
 
-
         return res.status(500).json({
-
-            error:
-                "Stripe error"
-
+            error: "Stripe error"
         });
-
     }
-
 }
 ```
 
@@ -527,17 +334,8 @@ START SERVER
 const PORT =
 process.env.PORT || 5000;
 
-app.listen(
-PORT,
-() => {
-
-```
-    console.log(
-        "Server running on " +
-        PORT
-    );
-
-}
-```
-
+app.listen(PORT, () => {
+console.log(
+"Server running on " + PORT
 );
+});
