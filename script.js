@@ -29,19 +29,35 @@ INIT
 document.addEventListener("DOMContentLoaded", () => {
 
 ```
-departureInput = document.getElementById("departure-input");
-arrivalInput = document.getElementById("arrival-input");
+departureInput =
+    document.getElementById("departure-input");
 
-distanceInput = document.getElementById("trip-distance");
-priceValue = document.getElementById("price-estimate-value");
+arrivalInput =
+    document.getElementById("arrival-input");
 
-paymentMethod = document.getElementById("payment-method");
+distanceInput =
+    document.getElementById("trip-distance");
 
-const payBtn = document.getElementById("payBtn");
+priceValue =
+    document.getElementById("price-estimate-value");
+
+paymentMethod =
+    document.getElementById("payment-method");
+
+
+const payBtn =
+    document.getElementById("payBtn");
+
 
 if (payBtn) {
-    payBtn.addEventListener("click", handlePayment);
+
+    payBtn.addEventListener(
+        "click",
+        handlePayment
+    );
+
 }
+
 
 console.log("✅ Booking JS chargé");
 ```
@@ -56,11 +72,17 @@ function initGoogleAutocomplete() {
 
 ```
 if (!departureInput || !arrivalInput) {
-    console.log("Inputs Google absents");
+
+    console.log(
+        "Inputs Google absents"
+    );
+
     return;
 }
 
+
 const options = {
+
     componentRestrictions: {
         country: "fr"
     },
@@ -69,6 +91,7 @@ const options = {
         "formatted_address",
         "geometry"
     ]
+
 };
 
 
@@ -94,6 +117,7 @@ departureAutocomplete.addListener(
             departureAutocomplete.getPlace();
 
         updateEstimate();
+
     }
 );
 
@@ -106,6 +130,7 @@ arrivalAutocomplete.addListener(
             arrivalAutocomplete.getPlace();
 
         updateEstimate();
+
     }
 );
 ```
@@ -122,70 +147,80 @@ DISTANCE GOOGLE
 function getDistance() {
 
 ```
-return new Promise((resolve, reject) => {
-
-    if (
-        !departurePlace?.geometry ||
-        !arrivalPlace?.geometry
-    ) {
-
-        reject("Adresse Google invalide");
-        return;
-    }
-
-
-    const service =
-        new google.maps.DistanceMatrixService();
-
-
-    service.getDistanceMatrix({
-
-        origins: [
-            departurePlace.geometry.location
-        ],
-
-        destinations: [
-            arrivalPlace.geometry.location
-        ],
-
-        travelMode:
-            google.maps.TravelMode.DRIVING,
-
-        unitSystem:
-            google.maps.UnitSystem.METRIC
-
-    },
-
-    (response, status) => {
-
-        if (status !== "OK") {
-
-            reject(status);
-            return;
-        }
-
-
-        const element =
-            response.rows[0]?.elements[0];
-
+return new Promise(
+    (resolve, reject) => {
 
         if (
-            !element ||
-            element.status !== "OK"
+            !departurePlace?.geometry ||
+            !arrivalPlace?.geometry
         ) {
 
-            reject("Distance impossible");
+            reject(
+                "Adresse Google invalide"
+            );
+
             return;
         }
 
 
-        resolve(
-            element.distance.value / 1000
-        );
+        const service =
+            new google.maps.DistanceMatrixService();
 
-    });
 
-});
+        service.getDistanceMatrix({
+
+            origins: [
+                departurePlace.geometry.location
+            ],
+
+            destinations: [
+                arrivalPlace.geometry.location
+            ],
+
+            travelMode:
+                google.maps.TravelMode.DRIVING,
+
+            unitSystem:
+                google.maps.UnitSystem.METRIC
+
+        },
+
+        (response, status) => {
+
+            if (status !== "OK") {
+
+                reject(status);
+
+                return;
+            }
+
+
+            const element =
+                response.rows[0]
+                    ?.elements[0];
+
+
+            if (
+                !element ||
+                element.status !== "OK"
+            ) {
+
+                reject(
+                    "Distance impossible"
+                );
+
+                return;
+            }
+
+
+            resolve(
+                element.distance.value / 1000
+            );
+
+        });
+
+    }
+);
 ```
 
 }
@@ -199,14 +234,20 @@ function calculatePrice(km) {
 ```
 km = Number(km);
 
+
 if (!km || km <= 0) {
+
     return 0;
+
 }
 
 
-// Courses interdites avant 2 km
+// Course interdite avant 2 km
+
 if (km < 2) {
+
     return null;
+
 }
 
 
@@ -257,7 +298,9 @@ if (
     !departurePlace ||
     !arrivalPlace
 ) {
+
     return;
+
 }
 
 
@@ -274,6 +317,7 @@ try {
 
         distanceInput.value =
             km.toFixed(1);
+
     }
 
 
@@ -291,9 +335,11 @@ try {
             priceValue.classList.add(
                 "text-red-500"
             );
+
         }
 
         return;
+
     }
 
 
@@ -305,6 +351,7 @@ try {
 
         priceValue.innerText =
             price + "€";
+
     }
 
 
@@ -330,14 +377,16 @@ catch (error) {
 }
 
 /* =========================
-TELEPHONE FRANÇAIS
+TELEPHONE
 ========================= */
 
 function normalizeFrenchPhone(phone) {
 
 ```
 if (!phone) {
+
     return "";
+
 }
 
 
@@ -347,19 +396,28 @@ let normalized =
         .replace(/[\s.\-()]/g, "");
 
 
-// +33 6xxxxxxxx -> 06xxxxxxxx
+// +33 6xxxxxxxx
+// devient 06xxxxxxxx
+
 if (normalized.startsWith("+33")) {
 
     normalized =
-        "0" + normalized.substring(3);
+        "0" +
+        normalized.substring(3);
 
 }
 
-// 0033 6xxxxxxxx -> 06xxxxxxxx
-else if (normalized.startsWith("0033")) {
+
+// 0033 6xxxxxxxx
+// devient 06xxxxxxxx
+
+else if (
+    normalized.startsWith("0033")
+) {
 
     normalized =
-        "0" + normalized.substring(4);
+        "0" +
+        normalized.substring(4);
 
 }
 
@@ -376,9 +434,8 @@ const normalized =
     normalizeFrenchPhone(phone);
 
 
-return /^(0[1-9])[0-9]{8}$/.test(
-    normalized
-);
+return /^(0[1-9])[0-9]{8}$/
+    .test(normalized);
 ```
 
 }
@@ -394,7 +451,7 @@ e.preventDefault();
 
 
 /* =========================
-   VERIFICATION ADRESSES
+   ADRESSES
 ========================= */
 
 if (!currentKm) {
@@ -404,6 +461,7 @@ if (!currentKm) {
     );
 
     return;
+
 }
 
 
@@ -417,6 +475,7 @@ if (
     );
 
     return;
+
 }
 
 
@@ -427,6 +486,7 @@ if (currentKm < 2) {
     );
 
     return;
+
 }
 
 
@@ -449,11 +509,12 @@ if (
     );
 
     return;
+
 }
 
 
 /* =========================
-   INFORMATIONS CLIENT
+   CLIENT
 ========================= */
 
 const nom =
@@ -476,10 +537,6 @@ const pickupDate =
         ?.value;
 
 
-/* =========================
-   VERIFICATION CLIENT
-========================= */
-
 if (!nom) {
 
     alert(
@@ -487,6 +544,7 @@ if (!nom) {
     );
 
     return;
+
 }
 
 
@@ -497,6 +555,7 @@ if (!telephoneInput) {
     );
 
     return;
+
 }
 
 
@@ -506,13 +565,18 @@ const telephone =
     );
 
 
-if (!isValidFrenchPhone(telephone)) {
+if (
+    !isValidFrenchPhone(
+        telephone
+    )
+) {
 
     alert(
         "Veuillez renseigner un numéro de téléphone français valide.\n\nExemple : 06 12 34 56 78"
     );
 
     return;
+
 }
 
 
@@ -523,6 +587,7 @@ if (!email) {
     );
 
     return;
+
 }
 
 
@@ -533,6 +598,7 @@ if (!pickupDate) {
     );
 
     return;
+
 }
 
 
@@ -547,15 +613,22 @@ if (!paymentMethod) {
     );
 
     console.error(
-        "❌ Élément #payment-method introuvable"
+        "❌ #payment-method introuvable"
     );
 
     return;
+
 }
 
 
 const selectedPayment =
     paymentMethod.value;
+
+
+console.log(
+    "💳 Moyen de paiement :",
+    selectedPayment
+);
 
 
 if (!selectedPayment) {
@@ -565,6 +638,7 @@ if (!selectedPayment) {
     );
 
     return;
+
 }
 
 
@@ -607,19 +681,19 @@ const reservation = {
 
 
 console.log(
-    "📦 Réservation préparée :",
+    "📦 Données réservation :",
     reservation
 );
 
 
 /* =====================================================
-   PAIEMENT ESPÈCES
+   ESPÈCES
 ===================================================== */
 
 if (selectedPayment === "cash") {
 
     console.log(
-        "💶 Paiement espèces sélectionné"
+        "💶 Envoi réservation espèces vers Render..."
     );
 
 
@@ -633,8 +707,10 @@ if (selectedPayment === "cash") {
                     method: "POST",
 
                     headers: {
+
                         "Content-Type":
                             "application/json"
+
                     },
 
                     body:
@@ -657,17 +733,20 @@ if (selectedPayment === "cash") {
         const data =
             await response
                 .json()
-                .catch(() => ({}));
+                .catch(
+                    () => ({})
+                );
 
 
         console.log(
             "📥 Réponse Render :",
+            response.status,
             data
         );
 
 
         /* =========================
-           RESERVATION OK
+           SUCCÈS
         ========================= */
 
         if (response.ok) {
@@ -682,22 +761,23 @@ if (selectedPayment === "cash") {
 
 
             return;
+
         }
 
 
         /* =========================
-           ERREUR BACKEND
+           ERREUR
         ========================= */
 
         console.error(
-            "❌ Erreur réservation espèces :",
+            "❌ Render refuse la réservation :",
             data
         );
 
 
         alert(
             data.error ||
-            "Erreur lors de l'enregistrement de la réservation."
+            `Erreur réservation (${response.status})`
         );
 
 
@@ -706,19 +786,20 @@ if (selectedPayment === "cash") {
     catch (error) {
 
         console.error(
-            "❌ Erreur réseau espèces :",
+            "❌ Erreur connexion Render :",
             error
         );
 
 
         alert(
-            "Impossible de contacter le serveur. Vérifiez votre connexion et réessayez."
+            "Impossible de contacter le serveur de réservation."
         );
 
     }
 
 
     return;
+
 }
 
 
@@ -729,7 +810,7 @@ if (selectedPayment === "cash") {
 if (selectedPayment === "card") {
 
     console.log(
-        "💳 Paiement Stripe sélectionné"
+        "💳 Ouverture de Stripe..."
     );
 
 
@@ -743,8 +824,10 @@ if (selectedPayment === "card") {
                     method: "POST",
 
                     headers: {
+
                         "Content-Type":
                             "application/json"
+
                     },
 
                     body:
@@ -763,21 +846,28 @@ if (selectedPayment === "card") {
         const data =
             await response
                 .json()
-                .catch(() => ({}));
+                .catch(
+                    () => ({})
+                );
 
 
         console.log(
             "📥 Réponse Stripe :",
+            response.status,
             data
         );
 
 
-        if (response.ok && data.url) {
+        if (
+            response.ok &&
+            data.url
+        ) {
 
             window.location.href =
                 data.url;
 
             return;
+
         }
 
 
@@ -797,19 +887,20 @@ if (selectedPayment === "card") {
     catch (error) {
 
         console.error(
-            "❌ Erreur réseau Stripe :",
+            "❌ Erreur Stripe :",
             error
         );
 
 
         alert(
-            "Impossible de contacter le paiement Stripe."
+            "Impossible de contacter Stripe."
         );
 
     }
 
 
     return;
+
 }
 
 
@@ -840,7 +931,9 @@ document.addEventListener(
 
 
     if (!whatsappBtn) {
+
         return;
+
     }
 
 
@@ -874,7 +967,9 @@ ${priceValue?.innerText || ""}`;
 ```
             whatsappBtn.href =
                 "https://wa.me/33634180608?text=" +
-                encodeURIComponent(message);
+                encodeURIComponent(
+                    message
+                );
 
         }
     );
