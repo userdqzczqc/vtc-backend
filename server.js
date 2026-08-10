@@ -36,12 +36,12 @@ mongoose
 .then(() => {
 console.log("MongoDB OK");
 })
-.catch((err) => {
-console.error("MongoDB ERROR:", err);
+.catch((error) => {
+console.error("MongoDB ERROR:", error);
 });
 
 /* =========================
-MODEL
+RESERVATION MODEL
 ========================= */
 
 const Reservation = mongoose.model("Reservation", {
@@ -59,7 +59,7 @@ ref: String
 });
 
 /* =========================
-PHONE
+PHONE VALIDATION
 ========================= */
 
 function normalizeFrenchPhone(number) {
@@ -85,7 +85,11 @@ return phone;
 
 function isValidFrenchPhone(number) {
 const phone = normalizeFrenchPhone(number);
+
+```
 return /^0[1-9][0-9]{8}$/.test(phone);
+```
+
 }
 
 /* =========================
@@ -100,7 +104,7 @@ message: "VTC Backend fonctionne"
 });
 
 /* =========================
-RESERVATION ESPECES
+RESERVATION ESPÈCES
 ========================= */
 
 app.post("/api/reservations", async (req, res) => {
@@ -122,7 +126,9 @@ console.log("BODY RECU :", req.body);
         paymentMethod
     } = req.body;
 
-    /* Champs obligatoires */
+    /* =========================
+       VERIFICATION DES CHAMPS
+    ========================= */
 
     const missingFields = [];
 
@@ -162,7 +168,9 @@ console.log("BODY RECU :", req.body);
         });
     }
 
-    /* Téléphone */
+    /* =========================
+       TELEPHONE
+    ========================= */
 
     const normalizedPhone =
         normalizeFrenchPhone(telephone);
@@ -174,16 +182,22 @@ console.log("BODY RECU :", req.body);
         );
 
         return res.status(400).json({
-            error: "Numéro invalide"
+            error: "Numéro de téléphone invalide"
         });
     }
+
+    /* =========================
+       MOYEN DE PAIEMENT
+    ========================= */
 
     console.log(
         "PAYMENT METHOD :",
         paymentMethod
     );
 
-    /* Référence */
+    /* =========================
+       REFERENCE
+    ========================= */
 
     const ref =
         "FACT-" +
@@ -192,7 +206,9 @@ console.log("BODY RECU :", req.body);
             Math.random() * 900000
         );
 
-    /* Création réservation */
+    /* =========================
+       CREATION RESERVATION
+    ========================= */
 
     const reservation =
         new Reservation({
@@ -204,7 +220,7 @@ console.log("BODY RECU :", req.body);
             pickupDate: pickupDate,
             price: Number(price) || 0,
             distance: Number(distance) || 0,
-            paymentMethod: paymentMethod,
+            paymentMethod: paymentMethod || "cash",
             status: "pending",
             ref: ref
         });
@@ -216,7 +232,9 @@ console.log("BODY RECU :", req.body);
         ref
     );
 
-    /* Email */
+    /* =========================
+       ENVOI EMAIL
+    ========================= */
 
     await sendReservationEmail({
         nom: nom,
@@ -227,23 +245,27 @@ console.log("BODY RECU :", req.body);
         pickupDate: pickupDate,
         price: Number(price) || 0,
         distance: Number(distance) || 0,
-        paymentMethod: paymentMethod,
+        paymentMethod: paymentMethod || "cash",
         status: "pending",
         ref: ref
     });
 
     console.log("EMAILS ENVOYES");
 
-    return res.json({
+    /* =========================
+       REPONSE
+    ========================= */
+
+    return res.status(200).json({
         success: true,
         ref: ref,
         reservation: reservation
     });
 
-} catch (err) {
+} catch (error) {
     console.error(
         "RESERVATION ERROR :",
-        err
+        error
     );
 
     return res.status(500).json({
@@ -308,14 +330,18 @@ email
                     "https://my-resa.com/cancel.html"
             });
 
-        return res.json({
+        console.log(
+            "STRIPE SESSION CREEE"
+        );
+
+        return res.status(200).json({
             url: session.url
         });
 
-    } catch (err) {
+    } catch (error) {
         console.error(
             "STRIPE ERROR :",
-            err
+            error
         );
 
         return res.status(500).json({
