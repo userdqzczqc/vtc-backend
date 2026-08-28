@@ -262,11 +262,14 @@ function useCurrentLocation(){
 
                 case error.PERMISSION_DENIED:
 
-                    alert(
-                        "Vous devez autoriser l'accès à votre position."
-                    );
+    alert(
+        "GPS : code " +
+        error.code +
+        " - " +
+        error.message
+    );
 
-                    break;
+    break;
 
 
                 case error.POSITION_UNAVAILABLE:
