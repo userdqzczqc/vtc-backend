@@ -953,14 +953,30 @@ background:var(--gold-dark);
       placeholder="exemple@mail.com">
   </div>
 
-<!-- HTML pour départ et arrivée -->
+<!-- DÉPART -->
 <div class="mb-4">
-  <label class="block text-sm font-semibold text-gray-700 mb-2">Départ <span class="text-gray-500 font-normal">
-  (⚠️ Merci de bien entrer une adresse complète, sinon le calcul de distance peut être incorrect, si l'erreur persiste reentrez l'adresse ou actualisez la page et réessayez)
-  </span>*</label>
-  <input id="departure-input" type="text"
-    class="w-full p-3 border rounded-xl"
-    placeholder="Adresse de départ">
+  <label class="block text-sm font-semibold text-gray-700 mb-2">
+    Départ
+    <span class="text-gray-500 font-normal">
+      (⚠️ Merci de bien entrer une adresse complète, sinon le calcul de distance peut être incorrect, si l'erreur persiste reentrez l'adresse ou actualisez la page et réessayez)
+    </span>*
+  </label>
+
+  <div class="flex gap-2">
+
+    <input id="departure-input" type="text"
+      class="w-full p-3 border rounded-xl"
+      placeholder="Adresse de départ">
+
+    <button
+      type="button"
+      id="locationBtn"
+      class="px-3 py-2 border rounded-xl bg-white hover:bg-gray-100 transition"
+      title="Utiliser ma position">
+      📍
+    </button>
+
+  </div>
 </div>
 
 <div class="mb-4">
@@ -1147,15 +1163,7 @@ Réserver et payer
         </a>
       </div>
 
-      <!-- Service 6 -->
-      <div class="service-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl" data-id="vv83fz68">
-        <div class="w-16 h-16 gold-bg rounded-2xl flex items-center justify-center mb-6" data-id="shh7a7wq">
-          <i class="fas fa-wheelchair text-white text-2xl" data-id="ef7jlrpi"></i>
         </div>
-        <h3 class="text-xl font-bold text-[#1a1a2e] mb-3" data-id="uce6voyg">PMR &amp; Accessibilité</h3>
-        <p class="text-gray-500 text-sm leading-relaxed mb-4" data-id="vif9hec0">Véhicules adaptés pour personnes à mobilité réduite. Formation spécifique de nos chauffeurs pour un accompagnement optimal.</p>
-        <a href="#" class="gold-text font-semibold text-sm flex items-center gap-2 hover:gap-3 transition-all" data-id="1ji0rvv9">
-          En savoir plus <i class="fas fa-arrow-right" data-id="9f0smssl"></i>
         </a>
       </div>
     </div>
@@ -1400,125 +1408,137 @@ Réserver et payer
 <!-- Pricing Section -->
 <section id="tarifs" class="py-20 bg-white" data-id="9dd0542p">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-id="44thhpg0">
+
     <div class="text-center mb-16" data-id="rpfhoyai">
-      <span class="gold-text font-semibold text-sm uppercase tracking-wider" data-id="txtzpixc">Nos Tarifs</span>
-      <h2 class="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mt-2 mb-4" data-id="4nvc0onr">Transparence et compétitivité</h2>
-      <p class="text-gray-500 max-w-2xl mx-auto" data-id="fe36g1xm">Des tarifs fixes connus à l'avance, sans surprise. Demandez votre devis personnalisé.</p>
+      <span class="gold-text font-semibold text-sm uppercase tracking-wider">
+        Nos Tarifs
+      </span>
+
+      <h2 class="text-3xl sm:text-4xl font-bold text-[#1a1a2e] mt-2 mb-4">
+        Un service premium, un tarif transparent
+      </h2>
+
+      <p class="text-gray-500 max-w-2xl mx-auto">
+        Voyagez à bord de notre Tesla Model Y avec un tarif calculé selon votre trajet.
+        Aucun frais caché, le prix est affiché avant votre réservation.
+      </p>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto" data-id="g7vfwvzu">
-      <!-- Basic -->
-      <div class="bg-gray-50 rounded-2xl p-8 border-2 border-transparent hover:border-[#c9a227] transition-all" data-id="ggncdhr4">
-        <div class="text-center mb-6" data-id="8aof8fhk">
-          <div class="w-16 h-16 gold-bg/10 rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="8sigy0ef">
-            <i class="fas fa-car gold-text text-2xl" data-id="8l4839ai"></i>
+
+    <!-- Tesla Model Y Pricing Card -->
+    <div class="max-w-4xl mx-auto" data-id="tesla-pricing-card">
+
+      <div class="bg-[#1a1a2e] rounded-2xl p-8 sm:p-10 relative shadow-2xl overflow-hidden">
+
+        <!-- Badge -->
+        <div class="absolute top-5 right-5 gold-bg text-[#1a1a2e] text-xs font-bold px-4 py-1 rounded-full">
+          TESLA MODEL Y
+        </div>
+
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+
+          <div class="w-16 h-16 gold-bg rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-car text-[#1a1a2e] text-2xl"></i>
           </div>
-          <h3 class="text-xl font-bold text-[#1a1a2e]" data-id="xyfp24qt">Berline Standard</h3>
-          <p class="text-gray-500 text-sm mt-1" data-id="g615bkji">Pour les trajets courts</p>
+
+          <h3 class="text-2xl font-bold text-white">
+            Tesla Model Y
+          </h3>
+
+          <p class="text-gray-400 text-sm mt-2">
+            Confort électrique • Élégance • Silence
+          </p>
+
         </div>
-        <div class="text-center mb-6" data-id="kh68revp">
-          <span class="text-4xl font-bold gold-text" data-id="pxi9t02m">45€</span>
-          <span class="text-gray-500" data-id="rvjdhjw4">/ trajet moyen</span>
+
+
+        <!-- Prix -->
+        <div class="text-center mb-8">
+
+          <p class="text-gray-400 text-sm mb-2">
+            Tarif personnalisé selon votre trajet
+          </p>
+
+          <span class="text-4xl sm:text-5xl font-bold gold-text">
+            Sur devis
+          </span>
+
         </div>
-        <ul class="space-y-3 mb-8" data-id="d17ka9dx">
-          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="9m7v1up7">
-            <i class="fas fa-check gold-text" data-id="33aiotbi"></i> Jusqu'à 3 passagers
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="a6plnhhw">
-            <i class="fas fa-check gold-text" data-id="ga5y1tfc"></i> 3 bagages
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="ar0qeuc1">
-            <i class="fas fa-check gold-text" data-id="4ifqv3vk"></i> Climatisation
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="o9orufsb">
-            <i class="fas fa-check gold-text" data-id="u0qf7jwm"></i> WiFi gratuit
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-400" data-id="nqh6z6y4">
-            <i class="fas fa-times" data-id="f3k65lgh"></i> Boissons offertes
-          </li>
-        </ul>
-        <a href="#reservation" class="block w-full text-center py-3 border-2 border-[#c9a227] text-[#c9a227] rounded-xl font-semibold hover:bg-[#c9a227] hover:text-[#1a1a2e] transition-all" data-id="pued2xns">
-          Choisir
+
+
+        <!-- Features -->
+        <div class="grid sm:grid-cols-2 gap-4 mb-8">
+
+          <div class="flex items-center gap-3 text-sm text-gray-300">
+            <i class="fas fa-check gold-text"></i>
+            Jusqu'à 3 passagers
+          </div>
+
+          <div class="flex items-center gap-3 text-sm text-gray-300">
+            <i class="fas fa-check gold-text"></i>
+            Jusqu'à 2 bagages
+          </div>
+
+          <div class="flex items-center gap-3 text-sm text-gray-300">
+            <i class="fas fa-check gold-text"></i>
+            Véhicule 100% électrique
+          </div>
+
+          <div class="flex items-center gap-3 text-sm text-gray-300">
+            <i class="fas fa-check gold-text"></i>
+            Climatisation
+          </div>
+
+          <div class="flex items-center gap-3 text-sm text-gray-300">
+            <i class="fas fa-check gold-text"></i>
+            WiFi disponible
+          </div>
+
+          <div class="flex items-center gap-3 text-sm text-gray-300">
+            <i class="fas fa-check gold-text"></i>
+            Confort premium
+          </div>
+
+        </div>
+
+
+        <!-- Description -->
+        <div class="border-t border-gray-700 pt-6 mb-8">
+
+          <p class="text-gray-400 text-sm text-center leading-relaxed">
+            Profitez d'un trajet confortable et silencieux à bord de notre
+            Tesla Model Y. Idéal pour vos déplacements professionnels,
+            transferts aéroport et trajets privés en Île-de-France.
+          </p>
+
+        </div>
+
+
+        <!-- Button -->
+        <a
+          href="#reservation"
+          class="block w-full text-center py-3 gold-bg text-[#1a1a2e] rounded-xl font-bold hover:bg-[#b8921f] transition-all"
+        >
+          Réserver ma course
         </a>
+
       </div>
 
-      <!-- Premium -->
-      <div class="bg-[#1a1a2e] rounded-2xl p-8 relative transform md:-translate-y-4 shadow-2xl" data-id="e8wsojj6">
-        <div class="absolute -top-4 left-1/2 -translate-x-1/2 gold-bg text-[#1a1a2e] text-xs font-bold px-4 py-1 rounded-full" data-id="kr1smuq2">
-          POPULAIRE
-        </div>
-        <div class="text-center mb-6" data-id="54p7jnyd">
-          <div class="w-16 h-16 gold-bg rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="fxtdx2rx">
-            <i class="fas fa-gem text-[#1a1a2e] text-2xl" data-id="dvttgfsh"></i>
-          </div>
-          <h3 class="text-xl font-bold text-white" data-id="zy478c9w">Berline Premium</h3>
-          <p class="text-gray-400 text-sm mt-1" data-id="3mbee2zj">Le confort absolu</p>
-        </div>
-        <div class="text-center mb-6" data-id="psdkp5nt">
-          <span class="text-4xl font-bold gold-text" data-id="4gaygk9s">65€</span>
-          <span class="text-gray-400" data-id="epuifyt6">/ trajet moyen</span>
-        </div>
-        <ul class="space-y-3 mb-8" data-id="bul4dqd4">
-          <li class="flex items-center gap-3 text-sm text-gray-300" data-id="521uxmy8">
-            <i class="fas fa-check gold-text" data-id="4fydai2i"></i> Jusqu'à 3 passagers
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-300" data-id="wpmebvu4">
-            <i class="fas fa-check gold-text" data-id="nmy34l6w"></i> 4 bagages
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-300" data-id="zrg58ys4">
-            <i class="fas fa-check gold-text" data-id="06b9p2b4"></i> Climatisation
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-300" data-id="v88jt20v">
-            <i class="fas fa-check gold-text" data-id="wytm372x"></i> WiFi gratuit
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-300" data-id="r7c9x6w0">
-            <i class="fas fa-check gold-text" data-id="o3n7k7gr"></i> Boissons &amp; snacks
-          </li>
-        </ul>
-        <a href="#reservation" class="block w-full text-center py-3 gold-bg text-[#1a1a2e] rounded-xl font-bold hover:bg-[#b8921f] transition-all" data-id="82i5wjix">
-          Choisir
-        </a>
-      </div>
-
-      <!-- Group -->
-      <div class="bg-gray-50 rounded-2xl p-8 border-2 border-transparent hover:border-[#c9a227] transition-all" data-id="xvcitz35">
-        <div class="text-center mb-6" data-id="p03azf2o">
-          <div class="w-16 h-16 gold-bg/10 rounded-2xl flex items-center justify-center mx-auto mb-4" data-id="6hpwirpm">
-            <i class="fas fa-users gold-text text-2xl" data-id="l3x5lt8b"></i>
-          </div>
-          <h3 class="text-xl font-bold text-[#1a1a2e]" data-id="tksjbjse">Van / Groupe</h3>
-          <p class="text-gray-500 text-sm mt-1" data-id="3md6161c">Pour les déplacements collectifs</p>
-        </div>
-        <div class="text-center mb-6" data-id="eh05paec">
-          <span class="text-4xl font-bold gold-text" data-id="8c32hvlh">120€</span>
-          <span class="text-gray-500" data-id="es2j6luo">/ trajet moyen</span>
-        </div>
-        <ul class="space-y-3 mb-8" data-id="2im03o09">
-          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="uadzl7ip">
-            <i class="fas fa-check gold-text" data-id="pozccy8t"></i> Jusqu'à 16 passagers
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="4mu1pubh">
-            <i class="fas fa-check gold-text" data-id="5iy4qvd1"></i> 15 bagages
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="g50v6vr0">
-            <i class="fas fa-check gold-text" data-id="7eh3e142"></i> Climatisation
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="l6fnu3rw">
-            <i class="fas fa-check gold-text" data-id="ljpapnr4"></i> WiFi gratuit
-          </li>
-          <li class="flex items-center gap-3 text-sm text-gray-600" data-id="tn5th1lf">
-            <i class="fas fa-check gold-text" data-id="8subfftu"></i> Boissons &amp; snacks
-          </li>
-        </ul>
-        <a href="#reservation" class="block w-full text-center py-3 border-2 border-[#c9a227] text-[#c9a227] rounded-xl font-semibold hover:bg-[#c9a227] hover:text-[#1a1a2e] transition-all" data-id="2ptylq1s">
-          Choisir
-        </a>
-      </div>
     </div>
 
-    <div class="text-center mt-12" data-id="1fzsmrmh">
-      <p class="text-gray-500 text-sm" data-id="wqh8ekk3">Besoin d'un devis personnalisé ? <a href="#contact" class="gold-text font-semibold hover:underline" data-id="70bckxmu">Contactez-nous</a></p>
+
+    <!-- Bottom text -->
+    <div class="text-center mt-12">
+
+      <p class="text-gray-500 text-sm">
+        Le prix de votre course est calculé automatiquement selon
+        votre adresse de départ et votre destination.
+      </p>
+
     </div>
+
   </div>
 </section>
 
