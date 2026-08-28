@@ -1,13 +1,14 @@
 "use strict";
 
 /* =========================
-CONFIG
+   CONFIG
 ========================= */
 
 const API_URL = "https://vtc-backend-gq26.onrender.com";
 
+
 /* =========================
-VARIABLES
+   VARIABLES
 ========================= */
 
 let departureInput;
@@ -22,682 +23,771 @@ let arrivalPlace = null;
 
 let currentKm = 0;
 
+
+
 /* =========================
-INIT
+   INIT
 ========================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-```
-departureInput =
-    document.getElementById("departure-input");
+    departureInput =
+        document.getElementById("departure-input");
 
-arrivalInput =
-    document.getElementById("arrival-input");
+    arrivalInput =
+        document.getElementById("arrival-input");
 
-distanceInput =
-    document.getElementById("trip-distance");
+    distanceInput =
+        document.getElementById("trip-distance");
 
-priceValue =
-    document.getElementById("price-estimate-value");
+    priceValue =
+        document.getElementById("price-estimate-value");
 
-paymentMethod =
-    document.getElementById("payment-method");
-
-
-const payBtn =
-    document.getElementById("payBtn");
+    paymentMethod =
+        document.getElementById("payment-method");
 
 
-if (payBtn) {
-
-    payBtn.addEventListener(
-        "click",
-        handlePayment
-    );
-
-}
+    const payBtn =
+        document.getElementById("payBtn");
 
 
-console.log("✅ Booking JS chargé");
-```
+    if(payBtn){
+
+        payBtn.addEventListener(
+            "click",
+            handlePayment
+        );
+
+    }
+
+
+    /* =========================
+       BOUTON GPS
+    ========================= */
+
+    const locationBtn =
+        document.getElementById("locationBtn");
+
+
+    if(locationBtn){
+
+        locationBtn.addEventListener(
+            "click",
+            useCurrentLocation
+        );
+
+    }
+
+
+    console.log("✅ Booking JS chargé");
 
 });
 
-/* =========================
-GOOGLE AUTOCOMPLETE
-========================= */
 
-function initGoogleAutocomplete() {
-
-```
-if (!departureInput || !arrivalInput) {
-
-    console.log(
-        "Inputs Google absents"
-    );
-
-    return;
-}
-
-
-const options = {
-
-    componentRestrictions: {
-        country: "fr"
-    },
-
-    fields: [
-        "formatted_address",
-        "geometry"
-    ]
-
-};
-
-
-const departureAutocomplete =
-    new google.maps.places.Autocomplete(
-        departureInput,
-        options
-    );
-
-
-const arrivalAutocomplete =
-    new google.maps.places.Autocomplete(
-        arrivalInput,
-        options
-    );
-
-
-departureAutocomplete.addListener(
-    "place_changed",
-    () => {
-
-        departurePlace =
-            departureAutocomplete.getPlace();
-
-        updateEstimate();
-
-    }
-);
-
-
-arrivalAutocomplete.addListener(
-    "place_changed",
-    () => {
-
-        arrivalPlace =
-            arrivalAutocomplete.getPlace();
-
-        updateEstimate();
-
-    }
-);
-```
-
-}
-
-window.initGoogleAutocomplete =
-initGoogleAutocomplete;
 
 /* =========================
-DISTANCE GOOGLE
+   LOCALISATION GPS
 ========================= */
 
-function getDistance() {
+function useCurrentLocation(){
 
-```
-return new Promise(
-    (resolve, reject) => {
+    const locationBtn =
+        document.getElementById("locationBtn");
 
-        if (
-            !departurePlace?.geometry ||
-            !arrivalPlace?.geometry
-        ) {
 
-            reject(
-                "Adresse Google invalide"
-            );
+    if(!navigator.geolocation){
 
-            return;
-        }
-
-
-        const service =
-            new google.maps.DistanceMatrixService();
-
-
-        service.getDistanceMatrix({
-
-            origins: [
-                departurePlace.geometry.location
-            ],
-
-            destinations: [
-                arrivalPlace.geometry.location
-            ],
-
-            travelMode:
-                google.maps.TravelMode.DRIVING,
-
-            unitSystem:
-                google.maps.UnitSystem.METRIC
-
-        },
-
-        (response, status) => {
-
-            if (status !== "OK") {
-
-                reject(status);
-
-                return;
-            }
-
-
-            const element =
-                response.rows[0]
-                    ?.elements[0];
-
-
-            if (
-                !element ||
-                element.status !== "OK"
-            ) {
-
-                reject(
-                    "Distance impossible"
-                );
-
-                return;
-            }
-
-
-            resolve(
-                element.distance.value / 1000
-            );
-
-        });
-
-    }
-);
-```
-
-}
-
-/* =========================
-TARIF VTC
-========================= */
-
-function calculatePrice(km) {
-
-```
-km = Number(km);
-
-
-if (!km || km <= 0) {
-
-    return 0;
-
-}
-
-
-// Course interdite avant 2 km
-
-if (km < 2) {
-
-    return null;
-
-}
-
-
-let price;
-
-
-if (km <= 5) {
-
-    price = 12;
-
-}
-
-else if (km <= 10) {
-
-    price =
-        12 + ((km - 5) * 2);
-
-}
-
-else if (km <= 20) {
-
-    price =
-        22 + ((km - 10) * 2);
-
-}
-
-else {
-
-    price =
-        42 + ((km - 20) * 2);
-
-}
-
-
-return Math.round(price);
-```
-
-}
-
-/* =========================
-CALCUL PRIX
-========================= */
-
-async function updateEstimate() {
-
-```
-if (
-    !departurePlace ||
-    !arrivalPlace
-) {
-
-    return;
-
-}
-
-
-try {
-
-    const km =
-        await getDistance();
-
-
-    currentKm = km;
-
-
-    if (distanceInput) {
-
-        distanceInput.value =
-            km.toFixed(1);
-
-    }
-
-
-    const price =
-        calculatePrice(km);
-
-
-    if (price === null) {
-
-        if (priceValue) {
-
-            priceValue.innerText =
-                "Course indisponible";
-
-            priceValue.classList.add(
-                "text-red-500"
-            );
-
-        }
+        alert(
+            "La géolocalisation n'est pas disponible sur votre appareil."
+        );
 
         return;
 
     }
 
 
-    if (priceValue) {
+    locationBtn.disabled = true;
+    locationBtn.innerHTML = "⏳";
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        async (position) => {
+
+            const lat =
+                position.coords.latitude;
+
+            const lng =
+                position.coords.longitude;
+
+
+            try{
+
+                /*
+                 * Google Geocoder :
+                 * coordonnées GPS → adresse
+                 */
+
+                const geocoder =
+                    new google.maps.Geocoder();
+
+
+                const result =
+                    await geocoder.geocode({
+
+                        location: {
+                            lat: lat,
+                            lng: lng
+                        }
+
+                    });
+
+
+                if(
+                    !result.results ||
+                    !result.results.length
+                ){
+
+                    throw new Error(
+                        "Adresse introuvable"
+                    );
+
+                }
+
+
+                const address =
+                    result.results[0];
+
+
+                /*
+                 * Remplit le champ Départ
+                 */
+
+                departureInput.value =
+                    address.formatted_address;
+
+
+                /*
+                 * Crée un departurePlace
+                 * compatible avec ton système Google
+                 */
+
+                departurePlace = {
+
+                    formatted_address:
+                        address.formatted_address,
+
+                    geometry: {
+
+                        location:
+                            address.geometry.location
+
+                    }
+
+                };
+
+
+                /*
+                 * Informe les autres systèmes
+                 * que le champ a changé
+                 */
+
+                departureInput.dispatchEvent(
+                    new Event(
+                        "input",
+                        {
+                            bubbles: true
+                        }
+                    )
+                );
+
+
+                departureInput.dispatchEvent(
+                    new Event(
+                        "change",
+                        {
+                            bubbles: true
+                        }
+                    )
+                );
+
+
+                /*
+                 * Si l'arrivée est déjà choisie,
+                 * on recalcule immédiatement
+                 */
+
+                if(arrivalPlace){
+
+                    updateEstimate();
+
+                }
+
+
+                console.log(
+                    "📍 Position actuelle :",
+                    address.formatted_address
+                );
+
+
+            }
+            catch(error){
+
+                console.error(
+                    "Erreur adresse GPS :",
+                    error
+                );
+
+
+                alert(
+                    "Impossible de trouver votre adresse."
+                );
+
+            }
+
+
+            locationBtn.disabled = false;
+            locationBtn.innerHTML = "📍";
+
+        },
+
+
+        (error) => {
+
+            locationBtn.disabled = false;
+            locationBtn.innerHTML = "📍";
+
+
+            switch(error.code){
+
+                case error.PERMISSION_DENIED:
+
+                    alert(
+                        "Vous devez autoriser l'accès à votre position."
+                    );
+
+                    break;
+
+
+                case error.POSITION_UNAVAILABLE:
+
+                    alert(
+                        "Votre position est actuellement indisponible."
+                    );
+
+                    break;
+
+
+                case error.TIMEOUT:
+
+                    alert(
+                        "La récupération de votre position a pris trop de temps."
+                    );
+
+                    break;
+
+
+                default:
+
+                    alert(
+                        "Impossible de récupérer votre position."
+                    );
+
+            }
+
+        },
+
+
+        {
+
+            enableHighAccuracy: true,
+
+            timeout: 10000,
+
+            maximumAge: 0
+
+        }
+
+    );
+
+}
+
+
+
+
+
+/* =========================
+   GOOGLE AUTOCOMPLETE
+========================= */
+
+function initGoogleAutocomplete(){
+
+
+    if(!departureInput || !arrivalInput){
+
+        console.log("Inputs Google absents");
+
+        return;
+
+    }
+
+
+
+    const options = {
+
+        componentRestrictions: {
+
+            country: "fr"
+
+        },
+
+        fields: [
+
+            "formatted_address",
+
+            "geometry"
+
+        ]
+
+    };
+
+
+
+    const departureAutocomplete =
+        new google.maps.places.Autocomplete(
+            departureInput,
+            options
+        );
+
+
+
+    const arrivalAutocomplete =
+        new google.maps.places.Autocomplete(
+            arrivalInput,
+            options
+        );
+
+
+
+    departureAutocomplete.addListener(
+        "place_changed",
+        () => {
+
+            departurePlace =
+                departureAutocomplete.getPlace();
+
+
+            updateEstimate();
+
+        }
+    );
+
+
+
+    arrivalAutocomplete.addListener(
+        "place_changed",
+        () => {
+
+            arrivalPlace =
+                arrivalAutocomplete.getPlace();
+
+
+            updateEstimate();
+
+        }
+    );
+
+}
+
+
+
+window.initGoogleAutocomplete =
+    initGoogleAutocomplete;
+
+
+
+
+
+/* =========================
+   DISTANCE GOOGLE
+========================= */
+
+function getDistance(){
+
+    return new Promise(
+        (resolve, reject) => {
+
+
+            if(
+                !departurePlace?.geometry ||
+                !arrivalPlace?.geometry
+            ){
+
+                reject(
+                    "Adresse Google invalide"
+                );
+
+                return;
+
+            }
+
+
+
+            const service =
+                new google.maps.DistanceMatrixService();
+
+
+
+            service.getDistanceMatrix({
+
+                origins: [
+
+                    departurePlace.geometry.location
+
+                ],
+
+                destinations: [
+
+                    arrivalPlace.geometry.location
+
+                ],
+
+                travelMode:
+                    google.maps.TravelMode.DRIVING,
+
+                unitSystem:
+                    google.maps.UnitSystem.METRIC
+
+
+            },
+
+            (response, status) => {
+
+
+                if(status !== "OK"){
+
+                    reject(status);
+
+                    return;
+
+                }
+
+
+
+                const element =
+                    response.rows[0]
+                    ?.elements[0];
+
+
+
+                if(
+                    !element ||
+                    element.status !== "OK"
+                ){
+
+                    reject(
+                        "Distance impossible"
+                    );
+
+                    return;
+
+                }
+
+
+
+                resolve(
+                    element.distance.value / 1000
+                );
+
+            });
+
+        }
+    );
+
+}
+
+
+
+
+
+/* =========================
+   TARIF VTC
+========================= */
+
+function calculatePrice(km){
+
+    km = Number(km);
+
+
+    if(!km || km <= 0){
+
+        return 0;
+
+    }
+
+
+    let price;
+
+
+    // Courses interdites avant 2km
+    if(km < 2){
+
+        return null;
+
+    }
+
+
+    if(km <= 5){
+
+        price = 12;
+
+    }
+
+
+    else if(km <= 10){
+
+        price =
+            12 + ((km - 5) * 2);
+
+    }
+
+
+    else if(km <= 20){
+
+        price =
+            22 + ((km - 10) * 2);
+
+    }
+
+
+    else {
+
+        price =
+            42 + ((km - 20) * 2);
+
+    }
+
+
+    return Math.round(price);
+
+}
+
+
+
+
+
+/* =========================
+   CALCUL PRIX
+========================= */
+
+async function updateEstimate(){
+
+
+    if(
+        !departurePlace ||
+        !arrivalPlace
+    ){
+
+        return;
+
+    }
+
+
+
+    try{
+
+
+        const km =
+            await getDistance();
+
+
+        currentKm = km;
+
+
+
+        if(distanceInput){
+
+            distanceInput.value =
+                km.toFixed(1);
+
+        }
+
+
+
+        const price =
+            calculatePrice(km);
+
+
+
+        if(price === null){
+
+            priceValue.innerText =
+                "Course indisponible";
+
+
+            priceValue.classList.add(
+                "text-red-500"
+            );
+
+
+            return;
+
+        }
+
+
 
         priceValue.classList.remove(
             "text-red-500"
         );
 
+
+
         priceValue.innerText =
             price + "€";
+
+
+
+        console.log(
+            "Distance:",
+            km,
+            "Prix:",
+            price
+        );
+
+
+    }
+
+    catch(error){
+
+        console.log(
+            "Erreur distance:",
+            error
+        );
+
+    }
+
+}
+
+
+
+
+
+/* =========================
+   PAIEMENT
+========================= */
+
+async function handlePayment(e){
+
+    e.preventDefault();
+
+
+
+    if(!currentKm){
+
+        alert(
+            "Veuillez sélectionner les adresses Google Maps"
+        );
+
+        return;
 
     }
 
 
-    console.log(
-        "Distance:",
-        km,
-        "Prix:",
-        price
-    );
 
-}
+    if(currentKm < 2){
 
-catch (error) {
+        alert(
+            "Les courses de moins de 2 km ne sont pas disponibles."
+        );
 
-    console.error(
-        "Erreur distance:",
-        error
-    );
+        return;
 
-}
-```
-
-}
-
-/* =========================
-TELEPHONE
-========================= */
-
-function normalizeFrenchPhone(phone) {
-
-```
-if (!phone) {
-
-    return "";
-
-}
+    }
 
 
-let normalized =
-    String(phone)
-        .trim()
-        .replace(/[\s.\-()]/g, "");
+
+    const price =
+        calculatePrice(currentKm);
 
 
-// +33 6xxxxxxxx
-// devient 06xxxxxxxx
 
-if (normalized.startsWith("+33")) {
-
-    normalized =
-        "0" +
-        normalized.substring(3);
-
-}
-
-
-// 0033 6xxxxxxxx
-// devient 06xxxxxxxx
-
-else if (
-    normalized.startsWith("0033")
-) {
-
-    normalized =
-        "0" +
-        normalized.substring(4);
-
-}
-
-
-return normalized;
-```
-
-}
-
-function isValidFrenchPhone(phone) {
-
-```
-const normalized =
-    normalizeFrenchPhone(phone);
-
-
-return /^(0[1-9])[0-9]{8}$/
-    .test(normalized);
-```
-
-}
-
-/* =========================
-PAIEMENT
-========================= */
-
-async function handlePayment(e) {
-
-```
-e.preventDefault();
-
-
-/* =========================
-   ADRESSES
-========================= */
-
-if (!currentKm) {
-
-    alert(
-        "Veuillez sélectionner les adresses Google Maps."
-    );
-
-    return;
-
-}
-
-
-if (
-    !departurePlace?.formatted_address ||
-    !arrivalPlace?.formatted_address
-) {
-
-    alert(
-        "Veuillez sélectionner une adresse valide dans les suggestions Google Maps."
-    );
-
-    return;
-
-}
-
-
-if (currentKm < 2) {
-
-    alert(
-        "Les courses de moins de 2 km ne sont pas disponibles."
-    );
-
-    return;
-
-}
-
-
-/* =========================
-   PRIX
-========================= */
-
-const price =
-    calculatePrice(currentKm);
-
-
-if (
-    price === null ||
-    !price ||
-    price <= 0
-) {
-
-    alert(
-        "Impossible de calculer le prix de la course."
-    );
-
-    return;
-
-}
-
-
-/* =========================
-   CLIENT
-========================= */
-
-const nom =
-    document.getElementById("nom")
+    const nom =
+        document.getElementById("nom")
         ?.value.trim();
 
 
-const telephoneInput =
-    document.getElementById("telephone")
+
+    const telephone =
+        document.getElementById("telephone")
         ?.value.trim();
 
 
-const email =
-    document.getElementById("email")
+
+    const email =
+        document.getElementById("email")
         ?.value.trim();
 
 
-const pickupDate =
-    document.getElementById("pickup-date")
+
+    const pickupDate =
+        document.getElementById("pickup-date")
         ?.value;
 
 
-if (!nom) {
 
-    alert(
-        "Veuillez renseigner votre nom."
-    );
+    if(!pickupDate){
 
-    return;
+        alert(
+            "Choisissez une date"
+        );
 
-}
+        return;
 
+    }
 
-if (!telephoneInput) {
 
-    alert(
-        "Veuillez renseigner votre numéro de téléphone."
-    );
 
-    return;
+    const depart =
+        departurePlace.formatted_address;
 
-}
 
 
-const telephone =
-    normalizeFrenchPhone(
-        telephoneInput
-    );
+    const destination =
+        arrivalPlace.formatted_address;
 
 
-if (
-    !isValidFrenchPhone(
-        telephone
-    )
-) {
 
-    alert(
-        "Veuillez renseigner un numéro de téléphone français valide.\n\nExemple : 06 12 34 56 78"
-    );
+    const reservation = {
 
-    return;
+        nom,
 
-}
+        telephone,
 
+        email,
 
-if (!email) {
+        depart,
 
-    alert(
-        "Veuillez renseigner votre adresse email."
-    );
+        destination,
 
-    return;
+        distance:
+            Math.ceil(currentKm),
 
-}
+        pickupDate,
 
+        price
 
-if (!pickupDate) {
+    };
 
-    alert(
-        "Choisissez une date."
-    );
 
-    return;
 
-}
 
 
-/* =========================
-   MOYEN DE PAIEMENT
-========================= */
+    /* =========================
+       ESPÈCES
+    ========================= */
 
-if (!paymentMethod) {
+    if(paymentMethod.value === "cash"){
 
-    alert(
-        "Le moyen de paiement est introuvable."
-    );
-
-    console.error(
-        "❌ #payment-method introuvable"
-    );
-
-    return;
-
-}
-
-
-const selectedPayment =
-    paymentMethod.value;
-
-
-console.log(
-    "💳 Moyen de paiement :",
-    selectedPayment
-);
-
-
-if (!selectedPayment) {
-
-    alert(
-        "Veuillez choisir un moyen de paiement."
-    );
-
-    return;
-
-}
-
-
-/* =========================
-   ADRESSES
-========================= */
-
-const depart =
-    departurePlace.formatted_address;
-
-
-const destination =
-    arrivalPlace.formatted_address;
-
-
-/* =========================
-   RESERVATION
-========================= */
-
-const reservation = {
-
-    nom,
-
-    telephone,
-
-    email,
-
-    depart,
-
-    destination,
-
-    distance:
-        Math.ceil(currentKm),
-
-    pickupDate,
-
-    price
-
-};
-
-
-console.log(
-    "📦 Données réservation :",
-    reservation
-);
-
-
-/* =====================================================
-   ESPÈCES
-===================================================== */
-
-if (selectedPayment === "cash") {
-
-    console.log(
-        "💶 Envoi réservation espèces vers Render..."
-    );
-
-
-    try {
 
         const response =
             await fetch(
@@ -713,108 +803,53 @@ if (selectedPayment === "cash") {
 
                     },
 
-                    body:
-                        JSON.stringify({
+                    body: JSON.stringify({
 
-                            ...reservation,
+                        ...reservation,
 
-                            paymentMethod:
-                                "cash",
+                        paymentMethod:
+                            "cash",
 
-                            status:
-                                "pending"
+                        status:
+                            "pending"
 
-                        })
+                    })
 
                 }
             );
 
 
-        const data =
-            await response
-                .json()
-                .catch(
-                    () => ({})
-                );
 
-
-        console.log(
-            "📥 Réponse Render :",
-            response.status,
-            data
-        );
-
-
-        /* =========================
-           SUCCÈS
-        ========================= */
-
-        if (response.ok) {
-
-            console.log(
-                "✅ Réservation espèces enregistrée"
-            );
-
+        if(response.ok){
 
             window.location.href =
                 "/success.html";
 
+        }
 
-            return;
+        else{
+
+            alert(
+                "Erreur réservation"
+            );
 
         }
 
 
-        /* =========================
-           ERREUR
-        ========================= */
-
-        console.error(
-            "❌ Render refuse la réservation :",
-            data
-        );
-
-
-        alert(
-            data.error ||
-            `Erreur réservation (${response.status})`
-        );
-
-
-    }
-
-    catch (error) {
-
-        console.error(
-            "❌ Erreur connexion Render :",
-            error
-        );
-
-
-        alert(
-            "Impossible de contacter le serveur de réservation."
-        );
+        return;
 
     }
 
 
-    return;
-
-}
 
 
-/* =====================================================
-   STRIPE
-===================================================== */
 
-if (selectedPayment === "card") {
+    /* =========================
+       STRIPE
+    ========================= */
 
-    console.log(
-        "💳 Ouverture de Stripe..."
-    );
+    try{
 
-
-    try {
 
         const response =
             await fetch(
@@ -830,125 +865,81 @@ if (selectedPayment === "card") {
 
                     },
 
-                    body:
-                        JSON.stringify({
+                    body: JSON.stringify({
 
-                            price,
+                        price,
 
-                            email
+                        email
 
-                        })
+                    })
 
                 }
             );
 
 
+
         const data =
-            await response
-                .json()
-                .catch(
-                    () => ({})
-                );
+            await response.json();
 
 
-        console.log(
-            "📥 Réponse Stripe :",
-            response.status,
-            data
-        );
 
-
-        if (
-            response.ok &&
-            data.url
-        ) {
+        if(data.url){
 
             window.location.href =
                 data.url;
 
-            return;
+        }
+
+        else{
+
+            alert(
+                "Erreur Stripe"
+            );
 
         }
 
 
-        console.error(
-            "❌ Erreur Stripe :",
-            data
-        );
+    }
+
+    catch(error){
+
+        console.log(error);
 
 
         alert(
-            data.error ||
-            "Erreur lors de l'ouverture du paiement Stripe."
+            "Impossible de contacter le paiement"
         );
 
     }
-
-    catch (error) {
-
-        console.error(
-            "❌ Erreur Stripe :",
-            error
-        );
-
-
-        alert(
-            "Impossible de contacter Stripe."
-        );
-
-    }
-
-
-    return;
 
 }
 
 
-/* =========================
-   PAIEMENT INCONNU
-========================= */
 
-alert(
-    "Moyen de paiement non reconnu."
-);
-```
 
-}
 
 /* =========================
-WHATSAPP
+   WHATSAPP
 ========================= */
 
-document.addEventListener(
-"DOMContentLoaded",
-() => {
-
-```
-    const whatsappBtn =
-        document.getElementById(
-            "whatsappBtn"
-        );
+const whatsappBtn =
+    document.getElementById("whatsappBtn");
 
 
-    if (!whatsappBtn) {
-
-        return;
-
-    }
-
+if(whatsappBtn){
 
     whatsappBtn.addEventListener(
         "click",
         () => {
 
+
             const nom =
-                document.getElementById(
-                    "nom"
-                )?.value || "";
+                document.getElementById("nom")
+                ?.value || "";
+
 
 
             const message =
-```
 
 `Bonjour, je souhaite réserver une course.
 
@@ -964,17 +955,15 @@ ${arrivalPlace?.formatted_address || ""}
 Prix estimé :
 ${priceValue?.innerText || ""}`;
 
-```
+
+
             whatsappBtn.href =
-                "https://wa.me/33634180608?text=" +
-                encodeURIComponent(
-                    message
-                );
+                "https://wa.me/33634180608?text="
+                +
+                encodeURIComponent(message);
+
 
         }
     );
 
 }
-```
-
-);
