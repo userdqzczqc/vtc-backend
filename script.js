@@ -833,7 +833,7 @@ async function handlePayment(e){
         else{
 
             alert(
-                "Erreur réservation"
+                "Erreur réservation, veuillez compléter le formulaire."
             );
 
         }
