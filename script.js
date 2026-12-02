@@ -4,7 +4,10 @@
    CONFIG
 ========================= */
 
-const API_URL = "https://vtc-backend-gq26.onrender.com";
+const API_URL =
+    location.hostname === "localhost" || location.hostname === "127.0.0.1"
+        ? "http://localhost:5000"
+        : "https://vtc-backend-gq26.onrender.com";
 
 
 /* =========================
